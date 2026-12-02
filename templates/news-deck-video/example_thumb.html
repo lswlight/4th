@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@700;900&family=Noto+Serif+KR:wght@700;900&display=block" rel="stylesheet">
+<style>
+:root{--navy:#0b1426;--gold:#e5bd72;--ink:#f4f1ea}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:var(--navy)}
+.wrap{position:relative;width:1280px;height:720px}
+.img{position:absolute;right:0;top:0;width:700px;height:720px;background:url(img/cover.jpg) 30% 40%/cover no-repeat}
+.fade{position:absolute;right:0;top:0;width:700px;height:720px;
+  background:linear-gradient(90deg,var(--navy) 0%,rgba(11,20,38,.85) 18%,rgba(11,20,38,0) 55%)}
+.txt{position:absolute;left:64px;top:70px;width:900px}
+.chip{display:inline-block;background:var(--gold);color:var(--navy);font:900 52px 'Noto Sans KR';padding:6px 26px;border-radius:8px}
+.name{margin-top:26px;color:var(--ink);font:900 168px/1.0 'Noto Serif KR';letter-spacing:-4px;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.sub{margin-top:22px;color:var(--gold);font:900 118px/1.05 'Noto Serif KR';letter-spacing:-3px;text-shadow:0 6px 24px rgba(0,0,0,.6)}
+.yr{margin-top:28px;color:var(--ink);font:700 46px 'Noto Sans KR';opacity:.92}
+.line{position:absolute;left:0;bottom:0;width:1280px;height:12px;background:var(--gold)}
+</style></head><body>
+<div class="wrap">
+  <div class="img"></div><div class="fade"></div>
+  <div class="txt">
+    <div class="chip">별세</div>
+    <div class="name">워런 버핏</div>
+    <div class="sub">96년의 기록</div>
+    <div class="yr">1930 – 2026 · 오마하의 현인</div>
+  </div>
+  <div class="line"></div>
+</div>
+</body></html>
