@@ -15,7 +15,7 @@
   2. `templates/slide-video/README.md` 의 "이라도시 AI음성" 절과 그 안의 "발음 사전"(시간·돈 한글 표기, 보냉빽 등)과 부분 재생성 주의
   3. `skills/youtube-studio/references/voice.md` — 말투와 내 형식
   - 같은 내용이 예약 작업 "일일 증시 이슈 롱폼"·"쿠팡 파트너스 쇼핑 쇼츠" 지시문에도 들어 있다. 규칙을 바꾸면 두 곳을 함께 고친다.
-- **"이라도시 AI음성"**: AI 나레이션 고정 설정(힉스필드 minimax · keechang-standard · 발표형 나레이션). 사용자가 이 이름을 말하거나 AI 음성으로 나레이션·더빙을 요청하면 `templates/slide-video/README.md` 의 "이라도시 AI음성" 절을 그대로 따른다. 크레딧은 원고를 확정하고 견적을 알린 뒤 "진행"을 받고 쓴다.
+- **"이라도시 AI음성"**: AI 나레이션 고정 설정(힉스필드 minimax · keechang-standard · 발표형 나레이션). 사용자가 이 이름을 말하거나 AI 음성으로 나레이션·더빙을 요청하면 `templates/slide-video/README.md` 의 "이라도시 AI음성" 절을 그대로 따른다. 크레딧은 원고를 확정하고 견적을 알린 뒤 "진행"을 받고 쓴다. 도구·고정 엔딩 CTA 파일은 `templates/slide-video/ai-voice/`.
 
 ## 작업 규칙
 
