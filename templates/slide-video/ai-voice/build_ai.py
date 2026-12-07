@@ -4,6 +4,7 @@
 #           video/disp.py (음성용 한글 숫자 → 화면 자막 숫자 바꾸기 표, disp_example.py 참고)
 # 환경변수: CTA_BEFORE = 이 말로 시작하는 문장 바로 앞에 CTA를 넣는다(없으면 마지막 문장 앞)
 #          CTA_END = 장면 번호. 주면 CTA를 음성 맨 끝(그 장면, 보통 엔딩 장표)에 붙인다. 그 장면의 대본 줄은 음성에 없어도 된다
+#          NO_CTA=1 = CTA를 넣지 않는다(롱폼을 파트로 나눠 만들 때 마지막 파트가 아닌 파트)
 #          CTA = CTA wav 경로(기본: 이 폴더의 ending_cta_ai.wav)
 import json,re,difflib,subprocess,sys,os,glob
 HERE=os.path.dirname(os.path.abspath(__file__))
@@ -49,14 +50,17 @@ for i,(n,t) in enumerate(sc):
     segs.append({'sc':n,'na':W[first[i]][1],'nb':W[last[i]][2],'sub':disp(t)})
 # 엔딩 CTA: 앞 0.3초 · 뒤 0.45초 쉼
 PRE,POST=0.3,0.45;CTA=dur(CTA_WAV);shift=PRE+CTA+POST
-if os.environ.get('CTA_END'):
+NOCTA=bool(os.environ.get('NO_CTA'))
+if NOCTA:
+    k=len(segs);cut=TOTAL0;csc=None;shift=0
+elif os.environ.get('CTA_END'):
     k=len(segs);cut=min(TOTAL0,segs[-1]['nb']+0.5);csc=int(os.environ['CTA_END'])
 else:
     ks=[i for i,s in enumerate(segs) if s['sub'].startswith(CTA_BEFORE)]
     k=ks[-1] if ks else len(segs)-1
     cut=(segs[k-1]['nb']+segs[k]['na'])/2;csc=segs[k]['sc']
 for s in segs[k:]: s['na']+=shift;s['nb']+=shift
-segs.insert(k,{'sc':csc,'na':cut+PRE,'nb':cut+PRE+CTA,'sub':'구독과 좋아요 부탁드립니다','cta':1})
+if not NOCTA: segs.insert(k,{'sc':csc,'na':cut+PRE,'nb':cut+PRE+CTA,'sub':'구독과 좋아요 부탁드립니다','cta':1})
 TOTAL=TOTAL0+shift
 pad=max(0,1.5-(TOTAL-segs[-1]['nb']));TOTAL+=pad     # 마지막 문장 뒤 1초 넘게 여유
 # 장면 시작 = 그 장면 첫 단어 0.25초 앞
@@ -65,7 +69,8 @@ for s in segs: st.setdefault(s['sc'],max(0,s['na']-0.25))
 st[min(st)]=0.0
 ns=sorted(st);en={n:(st[ns[j+1]] if j+1<len(ns) else TOTAL) for j,n in enumerate(ns)}
 json.dump({'segs':segs,'sc_start':st,'sc_end':en,'total':TOTAL},open('video/timeline.json','w'),ensure_ascii=False,indent=0)
-subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i','rec/full_raw.wav','-i',CTA_WAV,'-filter_complex',
+if NOCTA: subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i','rec/full_raw.wav','-af',f'apad=pad_dur={pad+0.01},atrim=0:{TOTAL:.3f},loudnorm=I=-16:TP=-1.5:LRA=11','-ar','44100','video/voice_edit.wav'],check=True)
+else: subprocess.run(['ffmpeg','-nostdin','-loglevel','error','-y','-i','rec/full_raw.wav','-i',CTA_WAV,'-filter_complex',
  f'[0:a]asplit[x][y];[x]atrim=0:{cut:.3f},asetpts=N/SR/TB[a];[y]atrim={cut:.3f},asetpts=N/SR/TB[c];'
  f'[1:a]aresample=44100,aformat=channel_layouts=mono,loudnorm=I=-16:TP=-1.5,adelay={int(PRE*1000)},apad=pad_dur={POST}[e];'
  f'[a][e][c]concat=n=3:v=0:a=1,apad=pad_dur={pad+0.01},atrim=0:{TOTAL:.3f},loudnorm=I=-16:TP=-1.5:LRA=11[o]','-map','[o]','-ar','44100','video/voice_edit.wav'],check=True)
