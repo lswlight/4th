@@ -29,6 +29,7 @@
 | `stt.py` | 무료 받아쓰기(faster-whisper small, 문장·단어 시각). 사용법: `python3 stt.py rec/j1.m4a rec/stt_j1.json` |
 | `fetch_photos.py` | Unsplash 무료 사진 검색·다운로드, 미리보기 `sheet.jpg`, 출처 `credits.txt`. |
 | `get_fonts.sh` | Noto Sans KR 500/700/900과 도현체를 `~/.cache/slide-video/fonts` 에 받는다. |
+| `typecast_tts.py` | 타입캐스트 API 음성 생성. 만들기 전에 남은 월 크레딧을 확인하고, 넘으면 만들지 않고 멈춘다(종료 코드 2). `--credits` 로 남은 양만 본다. |
 
 ### 영상 만들기 (`example_make_video.py`)
 
@@ -113,6 +114,22 @@ mv media/<편>/example_make_video.py media/<편>/make_video.py
   - 음성이 짧아 3초 넘게 비면 화면을 잘라 줄인다.
 - 확인은 영상을 3파트로 나눠 하나 만들 때마다 보내고, 다 괜찮다고 하면 합친다.
 - 배경: 남색 배경만 `colorkey` 로 빼고, Unsplash 사진을 12% 정도로 연하게 섞은 판 위에 얹는다.
+
+## 타입캐스트 API (2026-12 연결)
+
+사용자가 타입캐스트 **API 라이트 요금제**를 구독했다. 웹 서비스 요금제와는 별개다.
+
+- 키는 클라우드 환경의 네트워크 비밀값(`api.typecast.ai`, 헤더 `X-API-KEY`, 앞 단어 없음)에 있다. 코드·저장소·채팅에 키를 쓰지 않는다.
+- 무료 API는 IP당 무료 계정 1개라서 클라우드(공유 IP)에서는 403 `UNUSUAL_ACTIVITY_DETECTED` 로 막힌다. 유료 요금제에서는 같은 키로 된다.
+- 라이트: 월 200,000 크레딧, **글자 하나에 1 크레딧**. 커스텀 보이스 슬롯 50개(프리미엄 클로닝 최대 2개, 프리미엄 생성 월 5회).
+- **월 크레딧을 넘기지 않는다 (사용자 지시 2026-12-07).** 넘으면 10만 크레딧당 $9가 자동 결제된다.
+  - 음성은 반드시 `typecast_tts.py` 로 만든다. 만들기 전에 남은 크레딧을 확인하고, 이번 글자 수가 남은 양보다 많으면 만들지 않고 멈춘다.
+  - 멈추면 바로 사용자에게 알린다: 사용량, 남은 양, 필요한 양. 허락 없이 추가 결제 구간으로 넘어가지 않는다.
+  - 원고를 나눠 여러 번 만들 때는 시작 전에 전체 글자 수와 남은 크레딧을 먼저 알린다.
+- 남은 크레딧 조회: `GET /v1/users/me/subscription` (`credits.plan_credits`, `credits.used_credits`).
+- 목소리 목록: `GET /v3/voices?model=ssfm-v31`. 내 목소리(복제): `GET /v1/custom-voices`. 웹에 등록한 목소리는 API에 보이지 않아 API에서 다시 복제해야 한다(`/v1/voices/clone`, 5~150초 녹음).
+- 시험해 본 성우(한국어 남성, ssfm-v31): 태우 `tc_6800a387534948f191cc952b`, 건석 `tc_6731b2e0855f351b98d30c48`, 승재 `tc_67919fb54fd00e0217d2cff0`, 준성 `tc_66e26710ac44cf7c7ebfdb71`.
+- 기본 나레이션은 여전히 "이라도시 AI음성"(힉스필드 minimax)이다. 타입캐스트는 사용자가 고르면 쓴다.
 
 ## 반드시 지킬 것
 
