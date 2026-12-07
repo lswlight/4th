@@ -126,6 +126,7 @@ mv media/<편>/example_make_video.py media/<편>/make_video.py
   - 음성은 반드시 `typecast_tts.py` 로 만든다. 만들기 전에 남은 크레딧을 확인하고, 이번 글자 수가 남은 양보다 많으면 만들지 않고 멈춘다.
   - 멈추면 바로 사용자에게 알린다: 사용량, 남은 양, 필요한 양. 허락 없이 추가 결제 구간으로 넘어가지 않는다.
   - 원고를 나눠 여러 번 만들 때는 시작 전에 전체 글자 수와 남은 크레딧을 먼저 알린다.
+  - **어느 대화에서든 쓸 때마다 알린다 (사용자 지시 2026-12-07).** 만들기 전: 이번에 쓸 크레딧과 남은 크레딧. 만든 뒤: 쓴 양과 남은 양(`typecast_tts.py` 가 출력한다).
 - 남은 크레딧 조회: `GET /v1/users/me/subscription` (`credits.plan_credits`, `credits.used_credits`).
 - 목소리 목록: `GET /v3/voices?model=ssfm-v31`. 내 목소리(복제): `GET /v1/custom-voices`. 웹에 등록한 목소리는 API에 보이지 않아 API에서 다시 복제해야 한다(`/v1/voices/clone`, 5~150초 녹음).
 - 시험해 본 성우(한국어 남성, ssfm-v31): 태우 `tc_6800a387534948f191cc952b`, 건석 `tc_6731b2e0855f351b98d30c48`, 승재 `tc_67919fb54fd00e0217d2cff0`, 준성 `tc_66e26710ac44cf7c7ebfdb71`.
