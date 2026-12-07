@@ -283,7 +283,7 @@ def cb(lines, me, y, col=None, big=False):
 y_ = ph.y + 24
 y_, b1 = cb(['您好，我是接诊医生。', '确认您已线下确诊，', '用过此药，无过敏、禁忌，', '以上符合请回复：是'], False, y_)
 y_, b2 = cb(['是'], True, y_, big=True)
-y_, b3 = cb(['处方已开具 ✓', '等待药师审核'], False, y_, col=(220, 245, 235))
+y_, b3 = cb(['处方已开具 ○', '等待药师审核'], False, y_, col=(220, 245, 235))
 d = ImageDraw.Draw(pil); hl(d, b1); hl(d, b2, MINT)
 items = [('chat', '질환 · 복용 이력은 사실대로', 'mint'), ('check', "'是'는 사실일 때만", 'mint'), ('warn', '처음 복용 · 체중 목적 → 거절될 수 있음', 'red'), ('pharm', '거절되면 → 병원 진료', None)]
 for i, (k_, t, kd) in enumerate(items):

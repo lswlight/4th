@@ -22,7 +22,7 @@ const S=[];
 S.push(page(TAG+`<div class="a d" data-t="0" style="left:56px;top:260px;font-size:150px">지금 일본 가도</div>
 <div class="a d" data-t="0" style="left:56px;top:420px;font-size:150px;color:${RD}">될까?</div>
 <div class="a card" data-t="0.2" style="left:60px;top:640px;width:960px;height:560px;overflow:hidden;padding:0"><img src="${img('src/user_pens2_raw.jpg')}" style="position:absolute;left:-40px;top:20px;width:1020px"></div>
-<div class="a" data-t="7.6" style="left:90px;top:1110px;transform:rotate(-6deg)"><div class="stamp">日 병원 접수 중단 ⚠</div></div>`));
+<div class="a" data-t="7.6" style="left:90px;top:1110px;transform:rotate(-6deg)"><div class="stamp">日 병원 접수 중단 </div></div>`));
 // 1) 항공·호텔까지 넣은 계산
 const C=[['대마도','배'],['후쿠오카','비행기'],['오사카','비행기'],['도쿄','비행기']];
 S.push(page(TAG+`<div class="a d" data-t="0" style="left:56px;top:260px;font-size:120px">항공·호텔까지</div>

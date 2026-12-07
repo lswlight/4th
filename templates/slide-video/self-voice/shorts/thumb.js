@@ -14,6 +14,6 @@ mark{background:linear-gradient(transparent 55%,${YL} 55%);color:inherit;padding
 <div class="d" style="left:54px;top:540px;font-size:190px"><mark>지금 가도</mark></div>
 <div class="d" style="left:54px;top:750px;font-size:220px;color:${RD}">될까?</div>
 <div style="position:absolute;left:50px;top:1040px;width:980px;height:560px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.15);border:3px solid #e4e0d6"><img src="data:image/jpeg;base64,${b64('src/user_pens2_raw.jpg')}" style="position:absolute;left:-40px;top:-10px;width:1060px"></div>
-<div class="stamp" style="left:80px;top:1560px;transform:rotate(-5deg)">日 병원 접수 중단 ⚠</div>
+<div class="stamp" style="left:80px;top:1560px;transform:rotate(-5deg)">日 병원 접수 중단 </div>
 </body></html>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.setContent(H,{waitUntil:'load'});await p.screenshot({path:'shorts/shorts_thumb.jpg',type:'jpeg',quality:92});await b.close();})();

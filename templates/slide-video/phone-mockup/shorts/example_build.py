@@ -51,9 +51,9 @@ S.append(page(TAGS + f"""<div class="a" data-t="0" style="position:absolute;left
 <div class="d a" data-t="0" style="position:absolute;left:56px;top:350px;font-size:140px">게이트웨이로</div>
 <div class="d a" data-t="0.15" style="position:absolute;left:56px;top:500px;font-size:140px;color:#e4572e">받으면 된다?</div>
 <div class="ph a" data-t="0.3" style="left:330px;top:720px;width:420px;height:720px;border-radius:56px;padding:16px"><div class="s"><img src="{img('hold/t4.0.png')}"></div><div class="n"></div></div>
-<div class="rec a" data-t="0.3" style="left:560px;top:690px">📱 직접 녹화한 화면</div>
+<div class="rec a" data-t="0.3" style="left:560px;top:690px">직접 녹화한 화면</div>
 <div class="a" data-t="0.3" style="position:absolute;left:346px;top:985px;width:388px;height:260px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,255,255,.3);border-radius:10px"></div>
-<div class="a" data-t="6.2" style="position:absolute;left:60px;top:1000px"><div class="stamp pop" style="position:relative;transform:rotate(-8deg)">병원 답은 달랐다 ⚠</div></div>"""))
+<div class="a" data-t="6.2" style="position:absolute;left:60px;top:1000px"><div class="stamp pop" style="position:relative;transform:rotate(-8deg)">병원 답은 달랐다 </div></div>"""))
 # 1) 누가 쓸 수 있나? (답은 본편)
 S.append(page(TAGS + f"""<div class="d a" data-t="0" style="position:absolute;left:56px;top:250px;font-size:120px">누가 쓸 수<br><span style="color:#e4572e">있을까?</span></div>
 <div class="card a" data-t="0.4" style="top:600px;display:flex;justify-content:space-between;align-items:center">개인 신청<span style="color:#e4572e;font-size:110px">?</span></div>
@@ -63,7 +63,7 @@ S.append(page(TAGS + f"""<div class="d a" data-t="0" style="position:absolute;le
 S.append(page(TAGS + f"""<div class="d a" data-t="0" style="position:absolute;left:56px;top:250px;font-size:120px">배송지는<br><span style="color:#e4572e">면세점이 아님</span></div>
 <div class="ph a" data-t="0.2" style="left:330px;top:560px;width:420px;height:860px;border-radius:56px;padding:16px"><div class="s"><img src="{img('hold/t4.0.png')}" style="filter:blur(0)"></div><div class="n"></div></div>
 <div class="a" data-t="0.2" style="position:absolute;left:346px;top:900px;width:388px;height:330px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(255,255,255,.35);border-radius:10px"></div>
-<div class="a" data-t="2.6" style="position:absolute;left:0;right:0;top:980px;text-align:center"><span class="pop" style="display:inline-block;background:#15202b;color:#ffd23f;font-weight:900;font-size:60px;padding:18px 38px;border-radius:20px">그럼 어디로? 🤔</span></div>"""))
+<div class="a" data-t="2.6" style="position:absolute;left:0;right:0;top:980px;text-align:center"><span class="pop" style="display:inline-block;background:#15202b;color:#ffd23f;font-weight:900;font-size:60px;padding:18px 38px;border-radius:20px">그럼 어디로? </span></div>"""))
 # 3) 많이 오해하는 부분 (답은 본편)
 S.append(page(TAGS + f"""<div class="d a" data-t="0" style="position:absolute;left:56px;top:250px;font-size:120px">많이 오해하는<br><span style="color:#e4572e">한 가지</span></div>
 <div class="card a" data-t="0.3" style="top:620px;text-align:center;font-size:96px">보관 14일이면<br>아무 날이나 OK?</div>

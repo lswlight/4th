@@ -35,12 +35,12 @@ const H=(tags,l1,l2,k,top=110)=>`<div class="a" style="left:80px;top:${top}px">$
 const SRC='기준 2026.12.2 · 일본 약값은 후기·병원 공식가 중간값, 항공·호텔은 공개 시세로 계산한 추정치';
 const fmt=x=>(x>=0?'+':'−')+Math.abs(x/1e4).toFixed(0);
 const S=[];
-const LIST=(items,mark='☐',col=INK)=>`<div class="a" style="left:80px;top:600px;width:940px">${items.map(t=>`<div class="card" style="position:relative;margin-bottom:16px;padding:20px 30px;font-size:38px;font-weight:900;display:flex;gap:18px;align-items:center"><span style="color:${col};font-size:44px">${mark}</span><span>${t}</span></div>`).join('')}</div>`;
+const LIST=(items,mark='□',col=INK)=>`<div class="a" style="left:80px;top:600px;width:940px">${items.map(t=>`<div class="card" style="position:relative;margin-bottom:16px;padding:20px 30px;font-size:38px;font-weight:900;display:flex;gap:18px;align-items:center"><span style="color:${col};font-size:44px">${mark}</span><span>${t}</span></div>`).join('')}</div>`;
 // 1 표지
 const PC=(flag,who,amt,col,x,y,w)=>`<div class="card a" style="left:${x}px;top:${y}px;width:${w}px;padding:26px 36px;border:6px solid ${col}"><div style="font-size:40px;font-weight:900;color:#555">${flag} ${who} <span style="font-size:30px">2.5mg 한 달</span></div><div class="d" style="font-size:170px;line-height:1;color:${col};margin-top:10px">${amt}<span style="font-size:70px">만 원</span></div></div>`;
 S.push(page(1,`<div class="a" style="left:80px;top:70px"><span class="tag r">12월 속보</span><span class="tag">지금 가도 이득일까?</span></div>
 <div class="a d" style="left:80px;top:150px;font-size:128px">日 병원 <span style="color:${RD}">공급 중단</span> 속보</div>`+
-PC('🇰🇷','한국','27.2',INK,80,330,560)+`<div class="a d" style="left:660px;top:430px;font-size:90px;color:#999">VS</div>`+PC('🇯🇵','일본','8.9',RD,800,330,560)+
+PC('','한국','27.2',INK,80,330,560)+`<div class="a d" style="left:660px;top:430px;font-size:90px;color:#999">VS</div>`+PC('','일본','8.9',RD,800,330,560)+
 `<div class="a d" style="left:80px;top:690px;font-size:124px">항공·호텔 포함 <mark>비용 총정리</mark></div>`+
 P('osaka','left:1420px;top:140px;width:440px;height:520px;transform:rotate(3deg)','')+
 `<div class="stamp" style="left:1400px;top:430px;transform:rotate(-8deg);z-index:5;font-size:60px">약값 3배 차이</div>
@@ -66,9 +66,9 @@ chip('1개월만','손해',RD,'대마도 포함 모두',80)+chip('3개월 · 7.5
 const PEN=img('src/pen1.png');
 let pens='';for(let i=0;i<12;i++)pens+=`<div style="position:relative;width:108px;height:250px;display:flex;justify-content:center"><img src="${PEN}" style="height:250px"><div style="position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:${GR};color:#fff;font-weight:900;font-size:24px;display:flex;align-items:center;justify-content:center;border:3px solid #fff">${i+1}</div></div>`;
 S.push(page(4,H('<span class="tag">한국 · 11월 12일부터</span>','직접 들고 오면','3개월분까지 OK','주 1회 펜 = 최대 12개')+
-LIST(['기본 6개 → 용법상 3개월분까지','해외 정식 처방 · 본인이 직접 휴대','처방전·영수증 챙기기 (서류 의무는 없음)'],'✔',GR)+
+LIST(['기본 6개 → 용법상 3개월분까지','해외 정식 처방 · 본인이 직접 휴대','처방전·영수증 챙기기 (서류 의무는 없음)'],'○',GR)+
 `<div class="card a" style="left:1010px;top:110px;width:850px;height:720px;padding:30px 26px 0;background:#141414;border-color:#141414"><div style="display:flex;justify-content:space-between;align-items:baseline;padding:0 10px"><div style="font-size:34px;font-weight:900;color:#fff">실제 Mounjaro 펜</div><div class="d" style="font-size:96px;color:${YL}">12<span style="font-size:44px;color:#fff">개 = 3개월</span></div></div><div style="display:grid;grid-template-columns:repeat(6,108px);gap:34px 22px;justify-content:center;margin-top:14px">${pens}</div></div>
-<div class="card a" style="left:1010px;top:860px;width:850px;padding:20px 30px;font-size:36px;font-weight:900;border:4px solid ${RD}"><span class="m">✕</span> 직구·국제택배 &nbsp; <span class="m">✕</span> 대리 반입 &nbsp; <span class="m">✕</span> 판매·나눔</div>`,'출처: 식약처·관세청 11/11 발표 보도'));
+<div class="card a" style="left:1010px;top:860px;width:850px;padding:20px 30px;font-size:36px;font-weight:900;border:4px solid ${RD}"><span class="m">×</span> 직구·국제택배 &nbsp; <span class="m">×</span> 대리 반입 &nbsp; <span class="m">×</span> 판매·나눔</div>`,'출처: 식약처·관세청 11/11 발표 보도'));
 // 5 일본 타임라인
 const tl=[['6/16','후생노동성','적정 사용 통지'],['11/9','릴리·다나베','공급 재검토'],['11/27','후생노동상','과잉 처방 부적절'],['12/1','관방장관·다나베','공급 제한 절차']];
 S.push(page(5,H('<span class="tag r">일본</span>','정부·제약사가','움직였다','')+
@@ -94,7 +94,7 @@ S.push(page(9,`<div class="a" style="left:80px;top:90px"><span class="tag">4펜 
 // 9-3 총비용
 const TT=JSON.parse(fs.readFileSync('totals.json'));
 S.push(page(0,`<div class="a" style="left:80px;top:90px"><span class="tag">3개월 · 12펜 · 만 원</span></div><div class="a d" style="left:80px;top:170px;font-size:110px"><mark>총비용</mark> <span style="font-size:64px;color:#777">마운자로 가격 + 방문 비용</span></div>
-<div class="a" style="left:120px;top:330px"><table style="width:1680px"><tr><th style="text-align:left">용량</th><th style="color:${INK}">🇰🇷 한국</th><th>대마도(배)</th><th>후쿠오카</th><th>오사카</th><th>도쿄</th></tr>${TT['3'].map(r=>`<tr><td>${r[0]}</td><td style="color:${INK}">${Math.round(r[1]/1e4)}</td>${r.slice(2).map(v=>`<td class="${v<r[1]?'p':'m'}">${Math.round(v/1e4)}</td>`).join('')}</tr>`).join('')}</table></div>`,'일본 = 약값(중간값)+진료·배송비+이동·숙박비 · 초록: 한국보다 쌈 / 빨강: 한국보다 비쌈 · '+SRC.slice(0,13)));
+<div class="a" style="left:120px;top:330px"><table style="width:1680px"><tr><th style="text-align:left">용량</th><th style="color:${INK}">한국</th><th>대마도(배)</th><th>후쿠오카</th><th>오사카</th><th>도쿄</th></tr>${TT['3'].map(r=>`<tr><td>${r[0]}</td><td style="color:${INK}">${Math.round(r[1]/1e4)}</td>${r.slice(2).map(v=>`<td class="${v<r[1]?'p':'m'}">${Math.round(v/1e4)}</td>`).join('')}</tr>`).join('')}</table></div>`,'일본 = 약값(중간값)+진료·배송비+이동·숙박비 · 초록: 한국보다 쌈 / 빨강: 한국보다 비쌈 · '+SRC.slice(0,13)));
 // 10/11 표
 const T=(m)=>`<table style="width:1600px"><tr><th style="text-align:left">용량</th><th>대마도(배)</th><th>후쿠오카</th><th>오사카</th><th>도쿄</th></tr>`+C[m].map(r=>`<tr><td>${r[0]}</td>${[6,2,3,4].map(j=>`<td class="${r[j]>=0?'p':'m'}">${fmt(r[j])}</td>`).join('')}</tr>`).join('')+`</table>`;
 S.push(page(10,`<div class="a" style="left:80px;top:90px"><span class="tag r">1개월 · 4펜</span><span class="tag">절약(+) / 손해(−) · 만 원</span></div><div class="a d" style="left:80px;top:170px;font-size:104px">한 달 치만 받으면 <span style="color:${RD}">네 곳 모두 손해</span></div><div class="a" style="left:160px;top:340px">${T('1')}</div>`,SRC));
@@ -113,12 +113,12 @@ S.push(page(0,H('<span class="tag">원래 일본 일정이 있다면</span>','�
 `<div class="a" style="left:1000px;top:150px"><table style="width:860px;font-size:36px"><tr><th style="text-align:left">용량</th><th>항공·호텔 포함<br>3개월</th><th>항공·호텔 제외<br>1개월</th><th>항공·호텔 제외<br>3개월</th></tr>${C['3'].map((r,i)=>`<tr><td>${r[0]}</td><td class="${r[3]>=0?'p':'m'}">${fmt(r[3])}</td><td class="${C['1'][i][5]>=0?'p':'m'}">${fmt(C['1'][i][5])}</td><td class="${r[5]>=0?'p':'m'}">${fmt(r[5])}</td></tr>`).join('')}</table></div>`+P('hotel','left:80px;top:800px;width:840px;height:210px'),SRC));
 // 14~17 체크리스트
 const CK=(n,i,t1,t2,k,ph,items,mark,col,cap='참고 이미지')=>page(n,H(`<span class="tag r">체크 ${i}/4</span>`,t1,t2,k)+LIST(items,mark,col)+P(ph,'left:1080px;top:170px;width:760px;height:760px',cap));
-S.push(CK(14,1,'출발 2~3일 전','<mark>재고·발송 확인</mark>','호텔 냉장 보관 가능한지도','clinic',['병원 공지 · 예약 확정','약이 실제로 발송됐는지','수령일 7일 전까지 예약','호텔 냉장 보관 가능 여부'],'✔',GR));
-S.push(CK(15,2,'3개월치','<mark>한 번에 나올까?</mark>','처방 수량은 병원 판단 · 예약 때 먼저 묻기','pharmacy',['예약할 때 처방 수량 먼저 묻기','장관 발언 후 → 줄여서 처방할 수도','1개월만 나오면 → 25~67만 원 손해'],'✔',GR));
-S.push(CK(16,3,'얼면 끝','<mark>보냉빽 · 기내 휴대</mark>','아이스팩이 펜에 닿지 않게','cooler',['냉장 2~8℃ · 얼면 사용 불가','위탁 수하물 대신 기내 휴대','아이스젤팩 액체류 규정 확인'],'✔',GR));
-S.push(CK(17,4,'대리·판매는','<span style="color:'+RD+'">약사법 위반</span>','허가 없는 판매는 처벌 대상','airport',['지인 몫 대신 받아 오기','중고거래 · 나눔','5년 이하 징역 · 5천만 원 이하 벌금 (보도)'],'✕',RD));
+S.push(CK(14,1,'출발 2~3일 전','<mark>재고·발송 확인</mark>','호텔 냉장 보관 가능한지도','clinic',['병원 공지 · 예약 확정','약이 실제로 발송됐는지','수령일 7일 전까지 예약','호텔 냉장 보관 가능 여부'],'○',GR));
+S.push(CK(15,2,'3개월치','<mark>한 번에 나올까?</mark>','처방 수량은 병원 판단 · 예약 때 먼저 묻기','pharmacy',['예약할 때 처방 수량 먼저 묻기','장관 발언 후 → 줄여서 처방할 수도','1개월만 나오면 → 25~67만 원 손해'],'○',GR));
+S.push(CK(16,3,'얼면 끝','<mark>보냉빽 · 기내 휴대</mark>','아이스팩이 펜에 닿지 않게','cooler',['냉장 2~8℃ · 얼면 사용 불가','위탁 수하물 대신 기내 휴대','아이스젤팩 액체류 규정 확인'],'○',GR));
+S.push(CK(17,4,'대리·판매는','<span style="color:'+RD+'">약사법 위반</span>','허가 없는 판매는 처벌 대상','airport',['지인 몫 대신 받아 오기','중고거래 · 나눔','5년 이하 징역 · 5천만 원 이하 벌금 (보도)'],'×',RD));
 S.push(page(0,H('<span class="tag r">하나 더</span>','부작용이 생겨도','<mark>보상은 어렵다</mark>','한국·일본 피해구제 모두 대상 아님')+LIST(['해외 처방약 → 국내 구제 대상 아님','일본 자유진료 → 승인 범위 밖','결정 전에 꼭 한번 생각하기'],'!',RD)+P('pen','left:1080px;top:170px;width:760px;height:500px')+
-`<div class="card a" style="left:1080px;top:720px;width:760px;padding:26px 34px;font-size:34px;font-weight:900;line-height:1.6">🇰🇷 해외 처방약 → 국내 피해구제 <span class="m">✕</span><br>🇯🇵 다이어트 자유진료 → 일본 피해구제 <span class="m">✕</span></div>`,'출처: 스시자로 안내문·일본 온라인 클리닉 공식 고지문'));
+`<div class="card a" style="left:1080px;top:720px;width:760px;padding:26px 34px;font-size:34px;font-weight:900;line-height:1.6">해외 처방약 → 국내 피해구제 <span class="m">×</span><br>다이어트 자유진료 → 일본 피해구제 <span class="m">×</span></div>`,'출처: 스시자로 안내문·일본 온라인 클리닉 공식 고지문'));
 // 18 정리
 const L=[['1개월만','어디로 가도 손해',RD],['3개월 · 7.5mg','이득 (대마도 33만 · 오사카 30만)',GR],['15mg','어디로 가도 손해',RD],['가장 큰 변수','받을 수 있느냐',INK]];
 S.push(page(18,`<div class="a" style="left:80px;top:90px"><span class="tag">정리</span></div><div class="a d" style="left:80px;top:170px;font-size:110px">약만 받으러 가는 원정은 <mark>끝물</mark></div>`+L.map((l,i)=>`<div class="card a" style="left:80px;top:${360+i*165}px;width:1760px;height:140px;padding:0 44px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:50px;font-weight:900">${l[0]}</div><div class="d" style="font-size:72px;color:${l[2]}">${l[1]}</div></div>`).join('')));
@@ -126,7 +126,7 @@ S.push(page(18,`<div class="a" style="left:80px;top:90px"><span class="tag">정�
 const CH='../pickle/brand/ch/';
 S.push(page(19,`<div class="a d" style="left:0;right:0;top:110px;text-align:center;font-size:100px">일본이 막히면 <mark>중국?</mark></div>
 <div class="card a" style="left:460px;top:300px;width:1000px;overflow:hidden"><img src="${img(CH+'banner.png')}" style="display:block;width:100%;height:330px;object-fit:cover"><div style="display:flex;align-items:center;gap:26px;padding:26px 34px"><img src="${img(CH+'avatar_iv.png')}" style="width:120px;height:120px;border-radius:50%"><span style="font-size:54px;font-weight:900">이라도시 | 재테크 일상</span></div></div>
-<div class="a" style="left:0;right:0;top:860px;text-align:center;display:flex;justify-content:center;gap:30px"><span style="display:inline-block;background:${RD};color:#fff;font-weight:900;font-size:48px;padding:18px 48px;border-radius:70px">▶ 중국 편 · 조사 후 공개</span><span style="display:inline-block;background:${INK};color:${YL};font-weight:900;font-size:48px;padding:18px 48px;border-radius:70px">👍 좋아요 · 구독</span></div><div class="a" style="left:0;right:0;top:985px;text-align:center;font-size:24px;font-weight:700;color:#777">여러 후기·보도·병원 공지를 조사해 정리한 내용이며 의학적 조언이나 투자 권유가 아닙니다 · 가격·규정은 수시로 바뀌니 출발 전 병원 공지와 관세청 안내를 확인하세요</div>`));
+<div class="a" style="left:0;right:0;top:860px;text-align:center;display:flex;justify-content:center;gap:30px"><span style="display:inline-block;background:${RD};color:#fff;font-weight:900;font-size:48px;padding:18px 48px;border-radius:70px">▶ 중국 편 · 조사 후 공개</span><span style="display:inline-block;background:${INK};color:${YL};font-weight:900;font-size:48px;padding:18px 48px;border-radius:70px">좋아요 · 구독</span></div><div class="a" style="left:0;right:0;top:985px;text-align:center;font-size:24px;font-weight:700;color:#777">여러 후기·보도·병원 공지를 조사해 정리한 내용이며 의학적 조언이나 투자 권유가 아닙니다 · 가격·규정은 수시로 바뀌니 출발 전 병원 공지와 관세청 안내를 확인하세요</div>`));
 (async()=>{fs.mkdirSync('slides',{recursive:true});const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
 for(let i=0;i<S.length;i++){const n=String(i+1).padStart(2,'0');S[i]=S[i].replace('__N__',i+1);fs.writeFileSync(`slides/${n}.html`,S[i]);await p.setContent(S[i],{waitUntil:'load'});await p.screenshot({path:`slides/${n}.png`});}
 await b.close();console.log(S.length);})();
