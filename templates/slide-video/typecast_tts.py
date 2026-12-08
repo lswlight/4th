@@ -9,7 +9,7 @@
       남은 크레딧만 본다.
   python3 typecast_tts.py --text-file part1.txt --out part1.mp3
       음성을 만든다. --voice 를 빼면 기본 목소리 keechang-pro(사용자 본인, 프리미엄 복제).
-      --voice 에는 tc_/uc_ ID 나 내 목소리 이름(keechang 등)을 줄 수 있다. --emotion normal|happy|sad|angry|toneup|tonedown|whisper
+      --voice 에는 tc_/uc_ ID 나 내 목소리 이름을 줄 수 있다. --emotion normal|happy|sad|angry|toneup|tonedown|whisper
       --model ssfm-v31 (기본), --format mp3|wav
 
 API 키는 환경(네트워크 비밀값)에 저장돼 있어 프록시가 X-API-KEY 헤더를 붙인다.
