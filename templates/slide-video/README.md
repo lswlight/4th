@@ -26,7 +26,7 @@
 | `example_build_deck.py` | 2편(징동 주문) 슬라이드 13장 전체 코드. 새 편은 이 파일을 복사해 장마다 고친다. 맨 끝에 PDF를 저장한다. |
 | `mg.py` | 모션그래픽. 장마다 배경과 제목(`slides_bg/`)을 먼저 깔고, 요소 사각형을 정한 시각에 아래에서 떠오르게 한다. `EMPH` 로 말하는 카드를 1.07배 키울 수 있다. |
 | `example_make_video.py` | 2편 영상 코드. 아래 "영상 만들기"에 자세히 적었다. |
-| `stt.py` | 무료 받아쓰기(faster-whisper small, 문장·단어 시각). 사용법: `python3 stt.py rec/j1.m4a rec/stt_j1.json` |
+| `stt.py` | 무료 받아쓰기(faster-whisper small, 문장·단어 시각). 사용법: `HF_HUB_DISABLE_XET=1 python3 stt.py rec/j1.m4a rec/stt_j1.json`. 처음 한 번 Hugging Face에서 모델을 받는다(클라우드 환경 "3rd"에 `huggingface.co`, `us.aws.cdn.hf.co` 등을 허용해 둠). 끊긴 말·버벅임은 받아쓰기에서 빠지거나 합쳐지므로, 버벅인 곳을 찾을 때는 Gemini로 조각마다 다시 확인한다. |
 | `fetch_photos.py` | Unsplash 무료 사진 검색·다운로드, 미리보기 `sheet.jpg`, 출처 `credits.txt`. |
 | `get_fonts.sh` | Noto Sans KR 500/700/900과 도현체를 `~/.cache/slide-video/fonts` 에 받는다. |
 | `typecast_tts.py` | 타입캐스트 API 음성 생성. 만들기 전에 남은 월 크레딧을 확인하고, 넘으면 만들지 않고 멈춘다(종료 코드 2). `--credits` 로 남은 양만 본다. |
