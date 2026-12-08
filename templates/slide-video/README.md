@@ -26,7 +26,7 @@
 | `example_build_deck.py` | 2편(징동 주문) 슬라이드 13장 전체 코드. 새 편은 이 파일을 복사해 장마다 고친다. 맨 끝에 PDF를 저장한다. |
 | `mg.py` | 모션그래픽. 장마다 배경과 제목(`slides_bg/`)을 먼저 깔고, 요소 사각형을 정한 시각에 아래에서 떠오르게 한다. `EMPH` 로 말하는 카드를 1.07배 키울 수 있다. |
 | `example_make_video.py` | 2편 영상 코드. 아래 "영상 만들기"에 자세히 적었다. |
-| `stt.py` | 무료 받아쓰기(faster-whisper small, 문장·단어 시각). 사용법: `python3 stt.py rec/j1.m4a rec/stt_j1.json` |
+| `stt.py` | 무료 받아쓰기(faster-whisper small, 문장·단어 시각). 사용법: `HF_HUB_DISABLE_XET=1 python3 stt.py rec/j1.m4a rec/stt_j1.json`. 처음 한 번 Hugging Face에서 모델을 받는다(클라우드 환경 "3rd"에 `huggingface.co`, `us.aws.cdn.hf.co` 등을 허용해 둠). 끊긴 말·버벅임은 받아쓰기에서 빠지거나 합쳐지므로, 버벅인 곳을 찾을 때는 Gemini로 조각마다 다시 확인한다. |
 | `fetch_photos.py` | Unsplash 무료 사진 검색·다운로드, 미리보기 `sheet.jpg`, 출처 `credits.txt`. |
 | `get_fonts.sh` | Noto Sans KR 500/700/900과 도현체를 `~/.cache/slide-video/fonts` 에 받는다. |
 | `typecast_tts.py` | 타입캐스트 API 음성 생성. 만들기 전에 남은 월 크레딧을 확인하고, 넘으면 만들지 않고 멈춘다(종료 코드 2). `--credits` 로 남은 양만 본다. |
@@ -129,8 +129,15 @@ mv media/<편>/example_make_video.py media/<편>/make_video.py
   - **어느 대화에서든 쓸 때마다 알린다 (사용자 지시 2026-12-07).** 만들기 전: 이번에 쓸 크레딧과 남은 크레딧. 만든 뒤: 쓴 양과 남은 양(`typecast_tts.py` 가 출력한다).
 - 남은 크레딧 조회: `GET /v1/users/me/subscription` (`credits.plan_credits`, `credits.used_credits`).
 - 목소리 목록: `GET /v3/voices?model=ssfm-v31`. 내 목소리(복제): `GET /v1/custom-voices`. 웹에 등록한 목소리는 API에 보이지 않아 API에서 다시 복제해야 한다(`/v1/voices/clone`, 5~150초 녹음).
+- **내 목소리 `keechang`(ssfm-v31)을 API에 복제했다 (2026-12-08).** ID는 저장소에 적지 않는다. `GET /v1/custom-voices` 로 이름 `keechang` 을 찾아 쓴다.
+  - 복제: `POST /v1/voices/clone` multipart(`file`, `name`, `model` 필수). 녹음 5~150초. 복제 자체는 크레딧이 들지 않았다.
+  - **프리미엄 복제 `keechang-pro` 제출 (2026-12-08)**: `POST /v1/custom-voices/professional-clone` multipart(`files`, `name`, `model`, `language=kor` 필수) → 202, 상태 `training` → 약 1시간 뒤 `completed`. 라이트는 월 5회. 제출 자체는 크레딧이 들지 않았다.
+  - 프리미엄 녹음은 **한 공간에서 녹음한 것만** 쓴다(공간 울림까지 학습한다). 5분 37초 = 같은 방 녹음 두 개에서 버벅인 곳을 빼고 이어 붙임.
+  - 복제용 녹음은 사용자가 읽은 원고 녹음 두 개에서 버벅인 곳을 빼고 141초로 이어 붙였다. 받아쓰기는 Gemini `gemini-flash-lite-latest` 로 조각마다 했다(이 환경은 faster-whisper 모델을 못 받는다. 다른 Gemini 모델은 무료 한도 429가 잦다).
+- 크레딧 사용량은 생성 직후 바로 늘지 않고 늦게 반영된다. 여러 번 만들 때는 글자 수를 직접 더해서 남은 양을 계산한다.
 - 시험해 본 성우(한국어 남성, ssfm-v31): 태우 `tc_6800a387534948f191cc952b`, 건석 `tc_6731b2e0855f351b98d30c48`, 승재 `tc_67919fb54fd00e0217d2cff0`, 준성 `tc_66e26710ac44cf7c7ebfdb71`.
-- 기본 나레이션은 여전히 "이라도시 AI음성"(힉스필드 minimax)이다. 타입캐스트는 사용자가 고르면 쓴다.
+- **타입캐스트 기본 목소리: `keechang-pro` (사용자 지시 2026-12-08).** 같은 문장으로 비교했을 때 프리미엄 복제가 즉시 복제 `keechang` 보다 실제 목소리에 더 가까웠다. `typecast_tts.py` 는 `--voice` 를 빼면 이 목소리를 쓴다(이름으로 ID를 찾는다). 다른 목소리는 `--voice keechang` 이나 `--voice tc_...` 로 고른다.
+- 힉스필드로 만드는 "이라도시 AI음성"은 그대로 남아 있다. 사용자가 그 이름을 말하면 그 설정을 따른다.
 
 ## 반드시 지킬 것
 

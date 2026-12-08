@@ -7,8 +7,9 @@
 사용법
   python3 typecast_tts.py --credits
       남은 크레딧만 본다.
-  python3 typecast_tts.py --voice tc_xxx --text-file part1.txt --out part1.mp3
-      음성을 만든다. --emotion normal|happy|sad|angry|toneup|tonedown|whisper
+  python3 typecast_tts.py --text-file part1.txt --out part1.mp3
+      음성을 만든다. --voice 를 빼면 기본 목소리 keechang-pro(사용자 본인, 프리미엄 복제).
+      --voice 에는 tc_/uc_ ID 나 내 목소리 이름(keechang 등)을 줄 수 있다. --emotion normal|happy|sad|angry|toneup|tonedown|whisper
       --model ssfm-v31 (기본), --format mp3|wav
 
 API 키는 환경(네트워크 비밀값)에 저장돼 있어 프록시가 X-API-KEY 헤더를 붙인다.
@@ -27,6 +28,7 @@ import urllib.request
 
 API = "https://api.typecast.ai"
 WARN_RATIO = 0.9  # 이 비율을 넘으면 경고만 한다.
+DEFAULT_VOICE = "keechang-pro"  # 사용자 본인 목소리 프리미엄 복제 (2026-12-08 기본으로 정함)
 
 
 def _ctx():
@@ -67,10 +69,25 @@ def report():
     return plan, total, used
 
 
+def resolve_voice(v):
+    """ID(tc_/uc_)는 그대로, 이름이면 내 목소리 목록에서 찾는다. ID는 저장소에 적지 않는다."""
+    if v.startswith(("tc_", "uc_")):
+        return v
+    status, raw = _request("GET", "/v1/custom-voices")
+    if status != 200:
+        sys.exit(f"내 목소리 조회 실패 (HTTP {status}): {raw[:300].decode(errors='replace')}")
+    for x in json.loads(raw):
+        if x.get("name") == v:
+            if x.get("status") != "completed":
+                sys.exit(f"목소리 {v} 는 아직 쓸 수 없습니다 (상태 {x.get('status')}).")
+            return x["voice_id"]
+    sys.exit(f"내 목소리 목록에 {v} 가 없습니다.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--credits", action="store_true", help="남은 크레딧만 본다")
-    ap.add_argument("--voice")
+    ap.add_argument("--voice", default=DEFAULT_VOICE)
     ap.add_argument("--text-file")
     ap.add_argument("--out")
     ap.add_argument("--model", default="ssfm-v31")
@@ -83,8 +100,10 @@ def main():
     if a.credits:
         return
 
-    if not (a.voice and a.text_file and a.out):
-        sys.exit("--voice, --text-file, --out 이 필요합니다.")
+    if not (a.text_file and a.out):
+        sys.exit("--text-file, --out 이 필요합니다.")
+    voice_id = resolve_voice(a.voice)
+    print(f"목소리: {a.voice}")
     text = open(a.text_file, encoding="utf-8").read().strip()
     need = len(text)  # 글자 하나에 1 크레딧
     left = total - used
@@ -99,7 +118,7 @@ def main():
         print(f"주의: 이번 생성 후 월 크레딧의 {(used + need) / total:.0%} 를 쓰게 됩니다.", file=sys.stderr)
 
     body = {
-        "voice_id": a.voice,
+        "voice_id": voice_id,
         "text": text,
         "model": a.model,
         "language": a.language,
