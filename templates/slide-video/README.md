@@ -129,6 +129,10 @@ mv media/<편>/example_make_video.py media/<편>/make_video.py
   - **어느 대화에서든 쓸 때마다 알린다 (사용자 지시 2026-12-07).** 만들기 전: 이번에 쓸 크레딧과 남은 크레딧. 만든 뒤: 쓴 양과 남은 양(`typecast_tts.py` 가 출력한다).
 - 남은 크레딧 조회: `GET /v1/users/me/subscription` (`credits.plan_credits`, `credits.used_credits`).
 - 목소리 목록: `GET /v3/voices?model=ssfm-v31`. 내 목소리(복제): `GET /v1/custom-voices`. 웹에 등록한 목소리는 API에 보이지 않아 API에서 다시 복제해야 한다(`/v1/voices/clone`, 5~150초 녹음).
+- **내 목소리 `keechang`(ssfm-v31)을 API에 복제했다 (2026-12-08).** ID는 저장소에 적지 않는다. `GET /v1/custom-voices` 로 이름 `keechang` 을 찾아 쓴다.
+  - 복제: `POST /v1/voices/clone` multipart(`file`, `name`, `model` 필수). 녹음 5~150초. 복제 자체는 크레딧이 들지 않았다.
+  - 복제용 녹음은 사용자가 읽은 원고 녹음 두 개에서 버벅인 곳을 빼고 141초로 이어 붙였다. 받아쓰기는 Gemini `gemini-flash-lite-latest` 로 조각마다 했다(이 환경은 faster-whisper 모델을 못 받는다. 다른 Gemini 모델은 무료 한도 429가 잦다).
+- 크레딧 사용량은 생성 직후 바로 늘지 않고 늦게 반영된다. 여러 번 만들 때는 글자 수를 직접 더해서 남은 양을 계산한다.
 - 시험해 본 성우(한국어 남성, ssfm-v31): 태우 `tc_6800a387534948f191cc952b`, 건석 `tc_6731b2e0855f351b98d30c48`, 승재 `tc_67919fb54fd00e0217d2cff0`, 준성 `tc_66e26710ac44cf7c7ebfdb71`.
 - 기본 나레이션은 여전히 "이라도시 AI음성"(힉스필드 minimax)이다. 타입캐스트는 사용자가 고르면 쓴다.
 
