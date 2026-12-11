@@ -8,8 +8,10 @@ W, H = 1280, 720
 YEL, WHT, RED, GRN, BLK = (255, 214, 0), (255, 255, 255), (255, 70, 50), (120, 230, 140), (0, 0, 0)
 
 
-def make(src, flip, lines, pill, out, shift=0, y0=70, ps=36):
+def make(src, flip, lines, pill, out, shift=0, y0=70, ps=36, box=None):
+    """box=(x0, y0, x1, y1) 0~1 비율: 먼저 그 영역만 잘라 키운다(인물이 작게 나온 실사 사진용)."""
     im = Image.open(f'{IMG}/{src}').convert('RGB')
+    if box: im = im.crop(tuple(int(v * s) for v, s in zip(box, (im.width, im.height) * 2)))
     if flip: im = ImageOps.mirror(im)
     r = max(W / im.width, H / im.height); im = im.resize((int(im.width * r), int(im.height * r)), Image.LANCZOS)
     x0 = max(0, min(im.width - W, (im.width - W) // 2 + shift)); im = im.crop((x0, (im.height - H) // 2, x0 + W, (im.height - H) // 2 + H))
