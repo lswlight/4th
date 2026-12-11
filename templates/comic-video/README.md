@@ -13,7 +13,7 @@
   bgm/               A_n.wav, B_n.wav (배경음악 두 곡, 직접 준비)
   prompts/cuts.py    컷 목록 → prompts.json·prompts.md
   tts/               read.py, gen.py, stt.py, stt_whisper.py
-  build/             common.py, spec.py, build.py, cards.py, final.py
+  build/             common.py, spec.py, build.py, cards.py, final.py, faces.py, autoplace.py
   thumb/             thumb.py(롱폼 1280x720), thumb_short.py(쇼츠 표지 1080x1920)
   shorts/            make_short.py(9:16, 약 60초)
 ```
@@ -43,9 +43,14 @@
    - 대본을 고친 뒤에는 `read.py` 를 다시 돌리면 번호가 바뀐다. 이전 `pieces.json` 과 `raw/`·`n/` 을 백업하고, 같은 문장끼리 짝지어 녹음 파일 번호를 옮긴 뒤 새 문장만 녹음한다.
 4. **본편 조립** `build/`
    - `common.py`: 문장 사이 0.8초(`GAP`), 장 앞 0.6초, 장 끝 1.4초. 장 사이에는 3초 장 카드가 들어간다.
-   - `spec.py`: `SHOTS` (문장 번호, 찾을 글, 그림, 시작 확대, 끝 확대, 중심 x, 중심 y)와 `PANELS` (시작 문장, 찾을 글, 끝, 위치 right/left/center/rightlow, 제목 또는 'big', 줄들). 금액은 줄을 하나씩 늘린 패널을 이어 붙여 쌓이듯 보이게 한다.
+   - `spec.py`: `SHOTS` (문장 번호, 찾을 글, 그림, 시작 확대, 끝 확대, 중심 x, 중심 y)와 `PANELS` (시작 문장, 찾을 글, 끝, 위치 right/left/rightlow/leftlow/center/top, 제목 또는 'big', 줄들). 금액은 줄을 하나씩 늘린 패널을 이어 붙여 쌓이듯 보이게 한다.
    - `python3 cards.py` (장 카드, TITLES 수정) → `python3 build.py` (장별, 장마다 몇 분) → `python3 final.py` (이어 붙이기 + 자막 + 배경음악, `out/full.mp4`).
-   - **패널이 얼굴을 가리지 않는지** 패널마다 한 프레임씩 뽑아 확인한다. 가리면 `pos` 를 바꾸거나 그 시점 컷을 바꾼다.
+   - **패널 자리 자동 고르기** (4탄부터. 3탄까지 패널이 오른쪽 위에 몰려 얼굴을 가렸다)
+     - `python3 faces.py` → `faces.json`: 그림마다 머리 상자(0~1 비율). Gemini `gemini-3.5-flash-lite` 로 찾는다. 키는 환경(프록시) 또는 `GEMINI_API_KEY`. lite 모델은 머리 대신 몸 전체 상자를 자주 주므로, 결과를 그림 위에 그려 보고 틀린 것은 손으로 고친다.
+     - 간판처럼 가리면 안 되는 곳은 `signs.json` 에 `{그림: [x0,y0,x1,y1]}` 로 적는다(없어도 된다).
+     - `python3 autoplace.py` → `placement.json`: 확대(zoompan)를 반영해 패널마다 얼굴·간판을 가장 덜 가리는 자리를 고른다. 같은 제목이 이어지는 패널은 한 자리에 두고, 오래 떠 있는 패널은 컷이 바뀌는 곳에서만 자리를 옮긴다. 다 피하지 못한 패널은 겹침 값과 함께 출력된다.
+     - `spec.py` 는 `placement.json` 이 있으면 `PANELS` 자리를 자동으로 바꾼다. 특정 패널을 직접 정하려면 `placement.json` 의 그 번호를 고친다.
+   - 그래도 **패널이 얼굴을 가리지 않는지** 패널마다 한 프레임씩 뽑아 확인한다.
    - `final.py` 의 첫 8초 안내 문구(공개 자료로 재구성한 이야기)를 편에 맞게 고친다.
 5. **썸네일** `thumb/`
    - 롱폼 썸네일은 **실사**로 한다. 확정한 웹툰 썸네일 배경(T)을 참고 이미지로 넣고 "Photorealistic cinematic photograph, recreate the reference image exactly as a real-life photo: same composition, pose…" 로 R1.png 를 만든다. 왼쪽 45%는 글씨 자리로 비운다.

@@ -109,7 +109,8 @@ def panel_png(path, rows, pos='right', title=None, big=False):
         lab, val, col = rows[0]
         fl, fv = font('NotoSansKR-500.ttf', 40), font('NotoSansKR-900.ttf', 130)
         pw = int(max(d.textlength(val, font=fv), d.textlength(lab, font=fl)) + 160); ph = 280
-        x0, y0 = (W - pw) / 2, 590
+        x0 = {'left': 70, 'leftlow': 70, 'right': W - pw - 70, 'rightlow': W - pw - 70}.get(pos, (W - pw) / 2)
+        y0 = 110 if pos in ('top', 'left', 'right') else 590
         d.rounded_rectangle([x0, y0, x0 + pw, y0 + ph], 24, fill=(12, 16, 24, 215), outline=(255, 255, 255, 60), width=2)
         d.text((x0 + (pw - d.textlength(lab, font=fl)) / 2, y0 + 34), lab, font=fl, fill=(200, 205, 215))
         d.text((x0 + (pw - d.textlength(val, font=fv)) / 2, y0 + 82), val, font=fv, fill=col)
@@ -125,7 +126,7 @@ def panel_png(path, rows, pos='right', title=None, big=False):
         pw = int(max(500, max(max(d.textlength(v, font=fv), d.textlength(l, font=fl)) for l, v, _ in rows) + 80))
     if title: pw = max(pw, int(d.textlength(title, font=ft) + 80))
     ph = th + rh * len(rows) + 30
-    x0 = {'center': (W - pw) / 2, 'right': W - pw - 70, 'left': 70, 'rightlow': W - pw - 70}[pos]; y0 = H - ph - 190 if pos == 'rightlow' else 60
+    x0 = {'center': (W - pw) / 2, 'top': (W - pw) / 2, 'right': W - pw - 70, 'left': 70, 'rightlow': W - pw - 70, 'leftlow': 70}[pos]; y0 = H - ph - 190 if pos in ('rightlow', 'leftlow') else 60
     d.rounded_rectangle([x0, y0, x0 + pw, y0 + ph], 18, fill=(12, 16, 24, 212), outline=(255, 255, 255, 60), width=2)
     if title:
         d.text((x0 + 36, y0 + 16), title, font=ft, fill=GOLD)

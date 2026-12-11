@@ -59,7 +59,7 @@ y1 = [('매출', '약 8,400만 원', WHITE)]
 c1 = [('물건값·소모품', '-4,788만 원', RED), ('임대료·관리비', '-2,292만 원', RED), ('전기·수도·통신·결제·보안', '-876만 원', RED),
       ('대출 이자', '-189만 원', RED), ('폐기·도난·수리', '-155만 원', RED)]
 ck = [('1. 겸업 규정', '확인·신고', WHITE), ('2. 세금', '5월 종합소득세', WHITE), ('3. 보험', '화재·영업배상', WHITE)]
-PANELS = [
+_RAW = [
     (6, '연봉', 6, 'right', None, [('연봉', '5,400만 원', WHITE)]),
     (9, None, 9, 'center', 'big', [('적금·펀드를 깨고 대출을 더해', '7,000만 원', GOLD)]),
     (13, None, (14, '과연'), 'center', 'big', [('알바 없이 굴린 시간', '1년', GOLD)]),
@@ -136,3 +136,18 @@ PANELS = [
     (166, None, 166, 'right', '여러분이라면?', [('처음 들어간 돈', '7,000만 원', WHITE), ('한 달 쓰는 시간', '57시간', RED),
                                             ('한 달 남는 돈', '8만 원', GOLD)]),
 ]
+
+
+def _place(raw):
+    """placement.json(autoplace.py 가 만듦)이 있으면 패널 위치를 바꾸고, 컷이 바뀌는 곳에서 패널 자리를 옮긴다."""
+    import json, os
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'placement.json')
+    if not os.path.exists(f): return raw
+    pl, out = json.load(open(f)), []
+    for j, p in enumerate(raw):
+        for line, pos in pl.get(str(j), [[p[0], p[3]]]):
+            out.append((line, p[1] if line == p[0] else None, p[2], pos, p[4], p[5]))
+    return out
+
+
+PANELS = _place(_RAW)
