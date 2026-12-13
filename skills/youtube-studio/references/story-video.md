@@ -49,6 +49,11 @@
    여러 사람이 나오는 장면은 시트 대신 **그 인물이 그 옷으로 나온 기존 컷의 작업 ID**를 참고로 넣고, "EVERY person wears the SAME plain gray factory uniform; nobody wears a safety vest, hard hat, puffer jacket or beanie"처럼 모두의 옷을 못 박는다.
 15. **직업의 안전 규칙을 그림에서도 지킨다.** 매단 짐(인양물) 아래에 사람이 있으면 신호수 이야기에서 바로 지적받는다 (5탄 06번). 크레인 장면에는 "the hanging load is over an EMPTY fenced lifting zone; nobody stands under or near the load; the queue of workers is far away outside the fence"를 넣는다. 다른 직업도 그 직업의 기본 안전 수칙(보호구·통제선·출입 금지)을 프롬프트에 적는다.
 
+16. **사람이 없어야 하는 컷(건물·상징·빈 의자·서류)에는 "사람 없음" 문장을 반드시 넣는다.** 장면 설명만 쓰면 모델이 모르는 청년을 화면 앞에 크게 그려 넣는다 (7탄 43번 저울 뒤, 47번 건물 앞).
+   컷 목록 코드에 `X` 를 붙여 `NO PEOPLE: there is no person, no human figure, no face and no silhouette anywhere in the image.` 이 자동으로 들어가게 한다 (7탄 `cuts.py`). 손으로 컷마다 쓰지 않는다.
+17. **금지 문장을 넣어도 모델이 어긴다.** 안경 없는 인물이 안경을 쓰고(7탄 12번), "남산타워 금지"를 넣어도 창밖에 타워가 나왔다(7탄 30·45번). 프롬프트 검토만으로 끝내지 말고, 다 그린 뒤 **창밖 타워, 안경·옷, 사람 수(없어야 할 사람 포함)** 를 한 장씩 확인한다.
+   타워는 주변 하늘을 복사해 덮으면 크레딧 없이 지울 수 있다(원본은 `img/old/`). 사람·안경은 다시 그린다.
+
 ## 2. 나레이션과 화면이 맞는지
 
 1. **"지금 보시는", "이 표처럼", "보시는 그대로" 같은 말이 나오는 문장에는 그 숫자 패널을 꼭 띄운다.**
