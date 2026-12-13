@@ -25,6 +25,7 @@
 6. **"망한 가게·폐업"을 보여 주는 컷은 주인공 가게와 색·간판을 다르게 하고, 업계 숫자 패널을 띄운다.**
    "임대 문의" 같은 글만 넣으면 주인공 가게가 망한 것으로 오해할 수 있다. 실제 브랜드 이름은 넣지 않는다.
 7. 그림을 다시 그릴 때는 견적(장당 크레딧)을 알리고 "진행"을 받은 뒤 쓰고, 옛 그림은 `img/old/` 에 남긴다.
+   **다시 그리기는 마지막 수단이다 (사용자 결정).** 스토리에 문제가 없으면 그림은 그대로 두고, 글자 넣기·배경 지우기(inpaint)·영상에서 확대·이야기 속 역할 다시 붙이기(예: 대본에 없던 사람 → 업체 경리 직원)로 해결한다. 숙소 시대가 틀리거나 손·휴대폰이 어색한 것처럼 고쳐서 안 되는 것만 다시 그린다. 견적은 이 둘을 나눠서 알린다.
 8. **휴대폰 장면은 아래 세 구도 중 하나로만 그린다.** 구도를 적지 않으면 인물은 옆에서 보는데 화면은 시청자를 향하고, 손가락 끝으로 휴대폰 아래 모서리만 받쳐 억지로 든 모양이 자주 나온다 (5탄 7·62·69·79번).
    - **어깨 너머** (화면 내용이 보여야 할 때: 영상통화, 사진 비교, 공고):
      `PHONE SHOT: over-the-shoulder view from behind and slightly above him; the phone is held upright in ONE hand at chest height about 30 cm from his face, the screen facing HIS eyes and tilted toward him, four fingers wrapped around the back and the thumb on the side edge, so the viewer sees the screen over his shoulder; his face is seen from the side or back.`
