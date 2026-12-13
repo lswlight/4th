@@ -49,7 +49,10 @@ def build(ch):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', *inp, '-filter_complex', ';'.join(fc), '-map', '[a]', '-t', f'{total:.3f}',
                     '-ar', '44100', f'{TMP}/{ch}_audio.wav'], check=True)
     # 컷
-    sh = [s for s in SHOTS if s[0] in ks]
+    sh = []
+    for s in (s for s in SHOTS if s[0] in ks):  # 같은 그림이 이어지면 겹쳐 보이지 않게 한 컷으로 이어서 천천히 당긴다 (5탄 42번)
+        if sh and sh[-1][2] == s[2]: sh[-1] = sh[-1][:4] + (s[4],) + sh[-1][5:]
+        else: sh.append(s)
     times = [0.0 if j == 0 else T(s[0], s[1]) - 0.25 for j, s in enumerate(sh)] + [total]
     clips = []
     for j, (k, f, img, z0, z1, cx, cy) in enumerate(sh):

@@ -30,6 +30,8 @@ python3 scripts/deadair.py transcript.srt --floor 0.35 --json
 
 직접 잘라 쇼츠·세로 예고를 만들 때는 `references/audio.md` 6번(문장 단위로 자르기, 조각마다 받아쓰기로 처음·끝 확인)을 반드시 지킨다.
 
+정산·결산형 영상의 쇼츠는 결과(금액·남는 돈·시급)와 결과를 짐작하게 하는 문장을 빼고 질문으로 끝낸다. 자세한 기준은 `references/story-video.md` 4절.
+
 각 쇼츠마다:
 - **새 첫 문장**: 원래 문장은 맥락을 전제한다. 바꿔 쓰고 `hookscore.py` 로 돌린다.
 - **첫 2초 화면 문구**: 말과 다른 단어로.
