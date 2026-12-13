@@ -21,6 +21,18 @@
 6. **"망한 가게·폐업"을 보여 주는 컷은 주인공 가게와 색·간판을 다르게 하고, 업계 숫자 패널을 띄운다.**
    "임대 문의" 같은 글만 넣으면 주인공 가게가 망한 것으로 오해할 수 있다. 실제 브랜드 이름은 넣지 않는다.
 7. 그림을 다시 그릴 때는 견적(장당 크레딧)을 알리고 "진행"을 받은 뒤 쓰고, 옛 그림은 `img/old/` 에 남긴다.
+8. **휴대폰 장면은 아래 세 구도 중 하나로만 그린다.** 구도를 적지 않으면 인물은 옆에서 보는데 화면은 시청자를 향하고, 손가락 끝으로 휴대폰 아래 모서리만 받쳐 억지로 든 모양이 자주 나온다 (5탄 7·62·69·79번).
+   - **어깨 너머** (화면 내용이 보여야 할 때: 영상통화, 사진 비교, 공고):
+     `PHONE SHOT: over-the-shoulder view from behind and slightly above him; the phone is held upright in ONE hand at chest height about 30 cm from his face, the screen facing HIS eyes and tilted toward him, four fingers wrapped around the back and the thumb on the side edge, so the viewer sees the screen over his shoulder; his face is seen from the side or back.`
+   - **뒷면** (표정이 중요하고 화면은 안 보여도 될 때: 송금, 메시지 읽기, 단톡방):
+     `PHONE SHOT: front view of his face; he holds the phone upright in one hand at chest height, the screen faces HIM, the viewer sees only the plain dark back of the phone, four fingers wrapped around the back and the thumb on the side edge.`
+   - **1인칭** (손과 화면 클로즈업: 서류 촬영, 앱 입력):
+     `PHONE SHOT: first-person top-down view; both hands hold the phone naturally from the sides, the screen faces the viewer, fingers do not cover the screen.`
+   - 세 구도 모두 끝에 붙인다: `Never show the screen facing the viewer while he looks at it from the side; never hold the phone by fingertips at its bottom edge; the phone never floats in front of the body.`
+   - 컷 목록 스크립트에서는 장면 설명 앞에 `[PH:어깨]` `[PH:뒷면]` `[PH:1인칭]` 을 붙여 위 문장이 자동으로 들어가게 한다 (5탄 `cuts.py` 참고). 화면 속 글은 1-5대로 나중에 써 넣는다.
+9. **배경에 실제 랜드마크가 끼어들지 않게 막는다.** "South Korea"만 적으면 무대가 대구·평택이어도 창밖에 남산타워가 나온다 (5탄 41장). 모든 프롬프트에 넣는다:
+   `No N Seoul Tower, no Namsan Tower, no observation tower on a hill; the city outside is low-rise <무대 도시> apartment blocks.`
+10. **지폐는 얼굴·무늬가 보이지 않게** 옆면이 보이는 돈다발이나 봉투로 그린다. 앞면을 그리면 실제 지폐와 다른 얼굴이 들어간다.
 
 ## 2. 나레이션과 화면이 맞는지
 
