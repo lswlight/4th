@@ -37,6 +37,8 @@
 9. **배경에 실제 랜드마크가 끼어들지 않게 막는다.** "South Korea"만 적으면 무대가 대구·평택이어도 창밖에 남산타워가 나온다 (5탄 41장). 모든 프롬프트에 넣는다:
    `No N Seoul Tower, no Namsan Tower, no observation tower on a hill; the city outside is low-rise <무대 도시> apartment blocks.`
 10. **지폐는 얼굴·무늬가 보이지 않게** 옆면이 보이는 돈다발이나 봉투로 그린다. 앞면을 그리면 실제 지폐와 다른 얼굴이 들어간다.
+11. **배경 시대를 지금에 맞춘다.** "dorm", "shared room"만 적으면 어두운 철제 이층 침대·바닥 매트리스의 80년대 합숙소가 나온다 (5탄 숙소 장면).
+   요즘 현장 숙소는 신축 원룸·투룸이다. 숙소 설명에 "modern, newly built large studio apartment (officetel style), bright white walls, light wood-look flooring, LED ceiling lights, wall-mounted air conditioner, built-in kitchenette and drum washer, single beds with clean bedding, digital door lock; 2020s Korea, nothing old, dark or shabby, no bunk beds"처럼 시대와 설비를 적는다. 대본의 화면 설명(이층 침대 등)도 같이 고친다.
 
 ## 2. 나레이션과 화면이 맞는지
 
