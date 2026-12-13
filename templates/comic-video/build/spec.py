@@ -145,7 +145,7 @@ def _place(raw):
     if not os.path.exists(f): return raw
     pl, out = json.load(open(f)), []
     for j, p in enumerate(raw):
-        for line, pos in pl.get(str(j), [[p[0], p[3]]]):
+        for line, pos in (pl.get(str(j), [[p[0], p[3]]]) if p[3] != 'full' else [[p[0], 'full']]):
             out.append((line, p[1] if line == p[0] else None, p[2], pos, p[4], p[5]))
     return out
 
