@@ -1,14 +1,14 @@
 """롱폼 최종본을 사용자가 받을 수 있는 최대 용량에 맞춘다 (표준 라이브러리 + ffmpeg).
 
-사용: python3 fit_size.py 입력.mp4 출력.mp4 [최대MiB=490]
+사용: python3 fit_size.py 입력.mp4 출력.mp4 [목표MiB=390]
 - 입력이 이미 최대 용량 아래면 다시 압축하지 않고 그대로 복사한다 (화질 손실 없음).
 - 넘으면 소리는 그대로 두고, 영상 비트레이트를 (최대 용량 − 소리) 에 맞춰 2패스로 다시 압축한다.
-- 전달 한도는 500MiB. 컨테이너 여유를 두고 기본 490MiB 를 목표로 한다.
+- 전달 한도는 바뀔 수 있다(500MiB → 400MiB). 거절 메시지의 한도보다 10MiB 작게 목표를 준다. 기본 390MiB.
 """
 import json, os, shutil, subprocess, sys, tempfile
 
 src, dst = sys.argv[1], sys.argv[2]
-cap = float(sys.argv[3]) if len(sys.argv) > 3 else 490.0
+cap = float(sys.argv[3]) if len(sys.argv) > 3 else 390.0
 limit = cap * 1024 * 1024
 if os.path.getsize(src) <= limit:
     shutil.copyfile(src, dst)
