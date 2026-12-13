@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(diff:*)",
+      "Bash(mkdir:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(python3 cuts.py:*)",
+      "Bash(python3 read.py:*)",
+      "Bash(python3 stt.py:*)",
+      "Bash(python3 -u stt.py:*)",
+      "Bash(python3 faces.py:*)",
+      "Bash(python3 autoplace.py:*)",
+      "Bash(python3 cards.py:*)",
+      "Bash(python3 build.py:*)",
+      "Bash(python3 final.py:*)",
+      "Bash(python3 fit_size.py:*)",
+      "Bash(python3 thumb.py:*)",
+      "Bash(python3 thumb_short.py:*)",
+      "Bash(python3 make_short.py:*)",
+      "Bash(./build.sh)",
+      "Bash(curl -s https://api.typecast.ai/v1/users/me/subscription:*)",
+      "mcp__higgsfield__balance",
+      "mcp__higgsfield__jobs_wait",
+      "mcp__higgsfield__models_explore",
+      "mcp__higgsfield__sandbox_exec"
+    ]
+  }
+}
