@@ -11,6 +11,6 @@
 
 ## 편을 만들 때 쓰는 것
 
-- 영상 만들기: `media/ep5-toast/build`(4탄) 방식을 복사해 씀 — faces.py → autoplace.py → cards.py → build.py → final.py. 같은 그림이 이어지는 컷은 build.py 가 한 컷으로 합친다.
+- 영상 만들기: `templates/comic-video/`(4탄 방식 제작 틀, 사용법은 그 README)를 `media/<편>/` 로 복사해 씀 — faces.py → autoplace.py → cards.py → build.py → final.py. 같은 그림이 이어지는 컷은 build.py 가 한 컷으로 합친다.
 - 나레이션: 타입캐스트 엉클 행크(ssfm-v31, tonedown, 템포 1.0). 숫자는 한글 읽기로 바꿔 보낸다.
 - 그림: 힉스필드 gpt_image_2_6, 16:9, low, 1k, 장당 0.75크레딧. 크레딧은 견적 → "진행" → 사용 후 잔액 보고.
