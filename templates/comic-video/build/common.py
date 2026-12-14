@@ -105,6 +105,22 @@ def font(name, size):
 
 def panel_png(path, rows, pos='right', title=None, big=False):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if pos == 'full':  # 화면 전체 큰 패널: 배경 그림은 어둡게 비치고 가운데 큰 표 (7탄)
+        d.rectangle([0, 0, W, H], fill=(8, 11, 18, 200))
+        fl, fv, ft = font('NotoSansKR-500.ttf', 40), font('NotoSansKR-900.ttf', 58), font('NotoSansKR-900.ttf', 54)
+        rh = 92 if len(rows) <= 6 else 80; th = 110 if title else 0
+        pw = int(max(1100, max(d.textlength(l, font=fl) + d.textlength(v, font=fv) for l, v, _ in rows) + 200))
+        ph = th + rh * len(rows) + 40; x0, y0 = (W - pw) / 2, max(60, (H - 150 - ph) / 2)
+        d.rounded_rectangle([x0, y0, x0 + pw, y0 + ph], 24, fill=(14, 19, 30, 235), outline=(242, 196, 90, 140), width=3)
+        if title:
+            d.text((x0 + (pw - d.textlength(title, font=ft)) / 2, y0 + 26), title, font=ft, fill=GOLD)
+            d.line([x0 + 50, y0 + th, x0 + pw - 50, y0 + th], fill=(242, 196, 90, 150), width=2)
+        for k, (lab, val, col) in enumerate(rows):
+            y = y0 + th + 20 + k * rh; vw = d.textlength(val, font=fv)
+            d.text((x0 + 60, y + 14), lab, font=fl, fill=(200, 205, 215)); d.text((x0 + pw - 60 - vw, y), val, font=fv, fill=col)
+            if k < len(rows) - 1:
+                d.line([x0 + 50, y + rh - 8, x0 + pw - 50, y + rh - 8], fill=(255, 255, 255, 45), width=1)
+        im.save(path); return path
     if big:
         lab, val, col = rows[0]
         fl, fv = font('NotoSansKR-500.ttf', 40), font('NotoSansKR-900.ttf', 130)
