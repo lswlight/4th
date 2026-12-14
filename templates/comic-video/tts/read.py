@@ -50,7 +50,7 @@ RULES = [
     (r'(\d)억', lambda m: sino4(int(m[1]), one=True) + '억'),
     (r'(\d+)세', lambda m: age(int(m[1]))),
     (r'(\d+)시(?!간)', lambda m: NAT[int(m[1])] + ' 시'),
-    (r'(\d)시간(?=[보은])', lambda m: NAT[int(m[1])] + ' 시간'),
+    (r'(?<!\d)(\d)시간(?=[보은])', lambda m: NAT[int(m[1])] + ' 시간'),
     (r'(\d+)대 보험', lambda m: sino(int(m[1])) + '대 보험'),
     (r'(\d+)월', lambda m: {6: '유', 10: '시'}.get(int(m[1]), sino(int(m[1]))) + '월'),
     (r'(\d+)분의 (\d+)', lambda m: sino(int(m[1])) + '분의 ' + s1(int(m[2]))),
