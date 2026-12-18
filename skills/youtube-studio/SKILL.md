@@ -62,6 +62,7 @@ python3 <이 스킬 폴더>/scripts/swipe.py c.json --min 2.0
 python3 <이 스킬 폴더>/scripts/audioqc.py clean 원본.wav 정리.wav       # AI 내레이션 앞뒤 잡음 제거, 말끝 보존
 python3 <이 스킬 폴더>/scripts/audioqc.py check 완성본.mp4             # 튀는 소리·끊김 자동 점검
 python3 <이 스킬 폴더>/scripts/audioqc.py cuts cuts.txt --export 조각/   # 현장 음성 자르는 점이 말 중간인지 검사 + 조각 꺼내기
+python3 <이 스킬 폴더>/scripts/promptcheck.py cuts.json --need C4="HOME PROPS"   # 스토리형 그림 프롬프트 생성 전 자동 점검 (오류 있으면 생성 금지)
 ```
 
 **영상·음성을 직접 만들 때는 항상** `references/audio.md` 의 여섯 가지 규칙을 지킨다 (이음매 페이드, 압축은 마지막 한 번, adeclick, 완성본 점검, **현장 음성은 문장 단위로 자르고 조각마다 받아쓰기로 처음·끝 단어 확인**). 쇼츠·예고처럼 원본을 잘라 만드는 영상은 6번을 건너뛰지 않는다.
