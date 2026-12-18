@@ -6,7 +6,8 @@
 
 입력 JSON: [{"id": "16", "refs": ["C1", "11"], "prompt": "...",
              "month": "February"(선택), "time": "night"(선택),
-             "same_composition": true(선택: 일부러 같은 구도)}, ...]
+             "same_composition": true(선택: 일부러 같은 구도),
+             "crowd": true(선택: 주인공 없는 군중 컷, 구도 문장 검사)}, ...]
 id 가 C 로 시작하면 캐릭터·장소 시트로 보고 계절·장소 검사를 건너뛴다.
 
 사용:
@@ -25,6 +26,10 @@ PLACE_KEYS = ["place:", "camera is inside", "set in ", "location:"]
 NEW_FRAME_KEYS = ["do not copy the reference composition"]
 NIGHT_WORDS = ["at night", "night sky", "evening", "dusk", "lamp light", "lamplight"]
 DAY_SKY = ["cold pale sky", "pale winter daylight", "bright daylight", "sunny sky"]
+# 주인공 없는 군중·풍경 컷 표시 문구와, 그런 컷에 꼭 있어야 할 구도 문구 (그림-32, 8탄 N20)
+CROWD_KEYS = ["none of them is the main character", "no main character", "the crowd is the subject"]
+CROWD_NEED = [("wide shot", "카메라 거리(WIDE SHOT …)"), ("frame height", "사람 크기 비율(… of the frame height)"),
+              ("foreground", "앞쪽 비우기(nobody … in the foreground)")]
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
 
@@ -68,6 +73,10 @@ def check(cut, needs):
         is_night = t in ('night', 'evening') or any(w in low for w in NIGHT_WORDS)
         if is_night and any(d in sc for d in DAY_SKY):
             errs.append('밤·저녁 장면인데 계절 문장에 낮 하늘 (규칙 20)')
+        if cut.get('crowd') or any(k in low for k in CROWD_KEYS):
+            miss = [name for key, name in CROWD_NEED if key not in low]
+            if miss:
+                errs.append('주인공 없는 군중 컷인데 구도 문장 없음: ' + ', '.join(miss) + ' (그림-32)')
         if 'no people' in low and any(str(r).upper() == 'C1' for r in refs):
             warns.append('사람 없음(NO PEOPLE) 컷에 인물 시트 참고가 들어 있음')
     for ref, phrase in needs:
