@@ -7,7 +7,8 @@
 입력 JSON: [{"id": "16", "refs": ["C1", "11"], "prompt": "...",
              "month": "February"(선택), "time": "night"(선택),
              "same_composition": true(선택: 일부러 같은 구도),
-             "crowd": true(선택: 주인공 없는 군중 컷, 구도 문장 검사)}, ...]
+             "crowd": true(선택: 주인공 없는 군중 컷, 구도 문장 검사),
+             "overlay": true(선택: 나중에 글을 넣을 물건 컷, 크기·시간대 문장 검사)}, ...]
 id 가 C 로 시작하면 캐릭터·장소 시트로 보고 계절·장소 검사를 건너뛴다.
 
 사용:
@@ -30,6 +31,11 @@ DAY_SKY = ["cold pale sky", "pale winter daylight", "bright daylight", "sunny sk
 CROWD_KEYS = ["none of them is the main character", "no main character", "the crowd is the subject"]
 CROWD_NEED = [("wide shot", "카메라 거리(WIDE SHOT …)"), ("frame height", "사람 크기 비율(… of the frame height)"),
               ("foreground", "앞쪽 비우기(nobody … in the foreground)")]
+# 물건·정물 컷(글 넣을 컷 포함)에 꼭 있어야 할 크기·시간대 문구 (그림-34, 8탄 N58)
+OBJECT_KEYS = ["still life"]
+SIZE_KEYS = ["of the frame", "fills the frame", "filling the frame", "close-up", "close up"]
+TIME_KEYS = ["daylight", "daytime", "morning", "afternoon", "noon", "at night", "night", "evening",
+             "dusk", "sunset", "sunrise", "dawn"]
 MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august",
           "september", "october", "november", "december"]
 
@@ -77,6 +83,14 @@ def check(cut, needs):
             miss = [name for key, name in CROWD_NEED if key not in low]
             if miss:
                 errs.append('주인공 없는 군중 컷인데 구도 문장 없음: ' + ', '.join(miss) + ' (그림-32)')
+        if cut.get('overlay') or any(k in low for k in OBJECT_KEYS):
+            miss = []
+            if not any(k in low for k in SIZE_KEYS):
+                miss.append('크기(close-up, … of the frame)')
+            if not any(k in low for k in TIME_KEYS):
+                miss.append('시간대(daytime/no sunset, at night 등)')
+            if miss:
+                errs.append('물건·정물 컷인데 ' + ', '.join(miss) + ' 문장 없음 (그림-34)')
         if 'no people' in low and any(str(r).upper() == 'C1' for r in refs):
             warns.append('사람 없음(NO PEOPLE) 컷에 인물 시트 참고가 들어 있음')
     for ref, phrase in needs:
