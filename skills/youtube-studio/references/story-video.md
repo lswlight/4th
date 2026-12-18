@@ -60,6 +60,7 @@
    - 같은 장소·인물을 맞추려고 앞 장면을 참고로 넣을 때는 "use the reference only for the place and people; a completely different camera angle and framing: <새 구도>; do not copy the reference composition"을 넣는다. 구도가 같아야 하는 컷(일부러 되풀이하는 장면)에만 빼고, 대응표에 "같은 구도 의도"라고 적는다.
    - 참고 장면에 없는 사람이 주인공인 컷(38번처럼)은 그 참고 장면의 주인공을 "<이름> is NOT in this image"로 뺀다.
    - 프롬프트 검토(2-6 문장별 대조) 때 "참고 장면이 있는 컷은 새 구도를 적었는가"와 "계절 문장이 모든 컷에 있는가"를 함께 본다.
+   - Muse에게 프롬프트를 보낼 때 자체 대조 결과에 "정물 컷을 포함한 전 컷에 계절·장소 명시 ○/×"와 "참고 장면이 있는 컷의 새 구도 명시 ○/×"를 컷 번호와 함께 적는다(Muse 2026-12-18). Muse도 검토 체크리스트에 계절·장소·참고 그림 연속성을 넣는다.
 
 ## 2. 나레이션과 화면이 맞는지
 
