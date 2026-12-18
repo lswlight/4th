@@ -33,7 +33,7 @@
    - 힉스필드 `gpt_image_2_6`, 16:9, 장당 0.75크레딧. 인물 시트(C1·C2)와 배경 시트(C3)를 먼저 만들고, 이후 컷은 그 시트를 `image_references` 로 넣는다.
    - 프롬프트 끝에 반드시 붙인다: `IMPORTANT: one single image only, not a comic page, no multiple panels, no grid, no collage, no inset frames, no split screen. The reference sheets show appearance only; do not copy their layout.` (안 붙이면 여러 칸 만화 페이지가 나온다)
    - 매장 내부 컷에는 "Camera is INSIDE the store" 를 붙인다(안 그러면 바깥 구도가 반복된다).
-   - 서울이 아닌 배경이면 `No N Seoul Tower, no Namsan Tower.` 를 붙인다.
+   - 서울이 아닌 배경이면 `No N Seoul Tower, no Namsan Tower.` 를 붙인다(실제 랜드마크는 무대 도시와 맞으면 나와도 된다. 시대·계절은 이야기에 맞춘다. story-video.md 1절 9~11·18).
    - **다 받은 뒤 사람 컷은 크게 키워서 손·팔 개수, 얼굴을 한 장씩 확인한다.** (3탄 27번 컷이 손 세 개로 나와 다시 그렸다. 다시 그릴 땐 `ANATOMY: exactly two arms and two hands` 를 넣고 동작을 손 단위로 적는다.)
 3. **나레이션** `tts/`
    - `python3 read.py` → `pieces.json`. 숫자를 한글 읽기로 바꾼다(금액 "만이천 원", 소수 "오쩜사 프로"). 바꾸지 못한 숫자가 있으면 끝에 출력한다. 녹음 뒤 고칠 읽기는 `FIX` 에 넣는다.
