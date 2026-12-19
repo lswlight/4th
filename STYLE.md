@@ -2,7 +2,7 @@
 
 Claude는 대화가 끝나면 배운 것을 기억하지 못한다. 그래서 Lee가 고쳐 준 표현은 모두 이 파일에 적고, **어느 채팅에서든 대본·쇼츠·썸네일 문구를 쓰기 전에 이 파일과 `RULES.md` 를 먼저 읽는다.** 새로 지적받으면 같은 날 이 파일에 "이렇게 쓰지 않는다 → 이렇게 쓴다" 짝으로 더하고 커밋한 뒤 몽실이에게 메일로 알린다.
 
-규칙의 근거와 자세한 설명은 `skills/youtube-studio/references/story-video.md` 7절(1~20), 요약은 `RULES.md`.
+규칙의 근거와 자세한 설명은 `skills/youtube-studio/references/story-video.md` 7절(1~22), 요약은 `RULES.md`.
 
 ## 1. 이렇게 쓰지 않는다 → 이렇게 쓴다
 
