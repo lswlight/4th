@@ -19,3 +19,9 @@
 | 7 | `python3 render.py cards` / `audio` / `sections [번호…]` / `final` | 장 카드, 음량 −14 LUFS, 장별 영상, 최종 합치기 + 자막 |
 
 편마다 바꾸는 곳: `timeline.py` 의 `SPLIT`·`AFTER`, `gfx.py` 의 `STEPS`·그래픽 함수, `render.py` 의 패널·화면 자막 목록과 `DOOR`, `subs_manual.txt`.
+
+## 쇼츠 (`shorts_mk.py`)
+
+9탄 저가 커피 쇼츠를 만든 스크립트입니다(택시기사 쇼츠 방식). 본편 `render.py` 를 `NOSUB=1` 로 불러 자막 없는 화면을 다시 그리고, 1080x1920 위에 그림(640px부터)·첫 화면 질문·빨간 태그·고지문을 얹은 뒤 세로 자막(ASS, 1330px부터, 한 줄 18자 이하·최대 3줄)을 입힙니다. 규칙은 story-video.md 4절(쇼츠-7-2~7-5).
+
+편마다 바꾸는 곳: 경로 `B`·`S`, `SEG`(문장 번호·태그·첫 화면 여부·화면 잘라 쓸 구간), 첫 화면 그림, 질문 문구, 줄바꿈 금지 낱말, 마지막 `volume`(−14 LUFS 맞춤).
