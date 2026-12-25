@@ -246,7 +246,8 @@ def g08(d, im, t, S):
         d.line([(bx, by0), (W - MX, by0)], fill=alpha(GREY, b), width=2)
         hh = (by0 - 420) * 52 / 593 * prog(t, S[1] + 0.5, 0.8)
         ref = (by0 - 420)
-        d.rounded_rectangle((1050, by0 - ref, 1250, by0), 10, outline=alpha(GREY, b), width=2)
+        hbar(d, 1050, by0 - ref, 200, ref, GREY, b * 0.85)   # 빈 상자 금지(조립 규칙): 차이 593만 막대를 채움
+        ctext(d, 1150, by0 - ref - 40, '593만 원', F(900, 40), alpha(WHITE, b))
         ctext(d, 1150, by0 + 40, '차이 593만', F(700, 36), alpha(SUB, b))
         hbar(d, 1450, by0 - hh, 200, hh, GOLD, b)
         ctext(d, 1550, by0 + 40, '잔액', F(700, 36), alpha(SUB, b))

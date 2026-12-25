@@ -127,16 +127,39 @@ def _overlays():
 
 
 # ---------------- 장면 ----------------
-def shot(img, out, n, k):
-    """천천히 당기기/밀기 번갈아(작은 그림도 같은 크기로)"""
-    zin = k % 2 == 0
-    z0, z1 = (1.0, 1.07) if zin else (1.07, 1.0)
-    cx, cy = [(0.5, 0.5), (0.45, 0.5), (0.55, 0.48), (0.5, 0.45)][k % 4]
-    z = f"{z0}+({z1}-{z0})*on/{n}"
-    vf = (f"scale=2688:1512:flags=lanczos,zoompan=z='{z}':x='(iw-iw/zoom)*{cx}':y='(ih-ih/zoom)*{cy}':d={n}:s={W}x{H}:fps={FPS},"
+def shot(img, out, n, k, pan=None):
+    """천천히 당기기/밀기 번갈아. pan=(시작 프레임)이면 조립-14: 앞 절반 확대 → 문장 경계에서 1.4초 옆으로 이동"""
+    if pan is not None:
+        P, Dn = pan, int(1.4 * FPS)
+        f = f"min(max((on-{P})/{Dn},0),1)"; e = f"({f})*({f})*(3-2*({f}))"
+        z = f"if(lt(on,{P}),1+0.08*on/{P},1.08)"
+        x = f"(iw-iw/zoom)*(0.5-0.32*{e})"; y = "(ih-ih/zoom)*0.45"
+    else:
+        zin = k % 2 == 0
+        z0, z1 = (1.0, 1.07) if zin else (1.07, 1.0)
+        cx, cy = [(0.5, 0.5), (0.45, 0.5), (0.55, 0.48), (0.5, 0.45)][k % 4]
+        z = f"{z0}+({z1}-{z0})*on/{n}"; x = f"(iw-iw/zoom)*{cx}"; y = f"(ih-ih/zoom)*{cy}"
+    vf = (f"scale=2688:1512:flags=lanczos,zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps={FPS},"
           f"format=yuv420p")
     run(['ffmpeg', '-y', '-v', 'error', '-loop', '1', '-i', img, '-vf', vf, '-frames:v', str(n), '-c:v', 'libx264',
          '-preset', 'veryfast', '-crf', '16', out])
+
+
+def pan_frame(x, L):
+    """10초 넘는 그림 화면: 가운데에 가장 가까운 문장·쉼표 경계(±3.5초) → 이동 시작 프레임(경계 0.7초 전)"""
+    if x['kind'] != '그림' or L <= 10.0: return None
+    mid = x['start'] + L / 2; cand = []
+    for no in x['lines']:
+        c = LN[no]; cand.append(c['t0'] - 0.25)
+        for i, ch in enumerate(c['text']):
+            if ch in ',.' and i + 1 < len(c['text']): cand.append(c['ct'][i + 1])
+    cand = [t for t in cand if abs(t - mid) <= 3.5 and x['start'] + 2 < t < x['start'] + L - 2]
+    t = min(cand, key=lambda t: abs(t - mid)) if cand else mid
+    PAN_LOG.append((x['scr'], x['img'], round(x['start'], 2), round(L, 2), round(t - x['start'], 2)))
+    return int(round((t - 0.7 - x['start']) * FPS))
+
+
+PAN_LOG = []
 
 
 def section(si):
@@ -156,7 +179,7 @@ def section(si):
                  '-frames:v', str(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', p])
         else:
             img = door_img(DOOR) if x['img'] == '66' and DOOR else f'{ROOT}/images/{x["img"]}.png'
-            shot(img, p, n, j)
+            shot(img, p, n, j, pan_frame(x, b - a))
         clips.append((p, n / FPS))
     vin, fc, last, off = [], [], '0:v', 0.0
     for p, _ in clips: vin += ['-i', p]
@@ -178,6 +201,7 @@ def section(si):
     got = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out],
                                capture_output=True, text=True).stdout)
     print(f'sec {si:02d} {s["name"]} 화면 {len(scr)} 길이 {total:.2f} → {got:.2f}', flush=True)
+    for pl in PAN_LOG: print('  조립-14 이동', pl, flush=True)
 
 
 # ---------------- 장 카드 ----------------
