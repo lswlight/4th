@@ -12,7 +12,7 @@ W, H, VY = 1080, 1920, 640
 SEG = [([35, 36, 37], '9월, 전화가 늘었다'),
        ([39, 40, 41, 42], '처방전 없이 온 손님'),
        ([160, 161, 162, 163], '쉬지 않는 전화'),
-       ([167, 168, 169], '1년 장부는 본편에서')]
+       ([167, 168, 169], '1년 수익은 본편에서')]
 def ff(*a): subprocess.run(['ffmpeg', '-v', 'error', '-y', *a], check=True)
 def lend(n): return LN[n]['t0'] + LN[n]['dur']
 def scr_of(t): return next(s for s in SC if s['start'] <= t < s['end'])
