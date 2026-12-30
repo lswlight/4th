@@ -48,6 +48,13 @@ def physics(o, moving=True, mass=1, bounce=.3, friction=.6, shape='CONVEX_HULL')
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     bpy.ops.rigidbody.object_add(type='ACTIVE' if moving else 'PASSIVE'); r = o.rigid_body; r.mass = mass; r.restitution = bounce; r.friction = friction; r.collision_shape = shape if moving else 'BOX'; r.use_margin = True; r.collision_margin = .005; return o
 def bake():
-    """물리 계산을 미리 한다. finish() 바로 앞에 부른다."""
-    s = bpy.context.scene
-    for f in range(s.frame_start, s.frame_end + 1): s.frame_set(f)
+    """물리 계산을 미리 하고 결과를 프레임마다 움직임으로 굳힌다. finish() 바로 앞에 부른다.
+    굳히지 않으면 mp4 로 뽑을 때 물체가 공중에서 멈춘다."""
+    s = bpy.context.scene; F = range(s.frame_start, s.frame_end + 1); O = [o for o in s.objects if o.rigid_body and o.rigid_body.type == 'ACTIVE']; M = []
+    for f in F: s.frame_set(f); g = bpy.context.evaluated_depsgraph_get(); M.append([o.evaluated_get(g).matrix_world.copy() for o in O])
+    bpy.ops.rigidbody.world_remove()
+    for i, o in enumerate(O):
+        o.rotation_mode = 'QUATERNION'; q = None
+        for f, m in zip(F, M):
+            r = m[i].to_quaternion(); q and r.make_compatible(q); q = r; o.location = m[i].to_translation(); o.rotation_quaternion = r
+            o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion', frame=f)
