@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@800&display=block" rel="stylesheet">
 <style>html,body{margin:0;height:100%;background:#14213D;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas><script>
-const NAME = '이라도시', TAG = '재테크 일상';
+const NAME = '이라도시', TAG = '';   // TAG: 이름 아래 작은 문구(비우면 이름만)
 const W = 1920, H = 1080, DUR = 5, c = document.getElementById('c'), g = c.getContext('2d');
 const NAVY = '#14213D', GOLD = '#F6B93B';
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), P = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
@@ -52,7 +52,7 @@ function coin(t) {
 function cam(t) {
   const k = io(P(t, 2.08, 2.82)), hits = B.reduce((s, b) => s + (t > b.hit ? Math.exp(-13 * (t - b.hit)) * Math.sin(70 * (t - b.hit)) : 0), 0) + (t > LAND ? Math.exp(-11 * (t - LAND)) * Math.sin(66 * (t - LAND)) * .9 : 0);
   const fx = mix(40, 1190, io(P(t, .1, 2.35)) * .35 + P(t, .1, 2.35) * .65), fy = mix(330, 430, P(t, .2, 2.1)), late = 1 + .022 * out(P(t, 3, 5));
-  const z = mix(1.38, 1, k) * late, m = coin(t), y = mix(fy, 775, k), top = t > B[0].hit ? m.y + m.r * 1.15 - (H / 2 - 46) / z : y;   // 금화가 위로 잘리지 않게
+  const z = mix(1.38, 1, k) * late, m = coin(t), y = mix(fy, TAG ? 775 : 835, k), top = t > B[0].hit ? m.y + m.r * 1.15 - (H / 2 - 46) / z : y;   // 금화가 위로 잘리지 않게
   return { x: mix(fx, CX, k), y: Math.max(y, top) + hits * 9, z };
 }
 const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
@@ -112,14 +112,14 @@ function render(t) {
   const ring = t - LAND; if (ring > 0 && ring < .5) { g.strokeStyle = `rgba(246,185,59,${.8 * (1 - ring / .5)})`; g.lineWidth = 16 * (1 - ring / .5) + 2; g.beginPath(); g.arc(V.X(L.ox), V.Y(L.oy), L.r * C.z * (1 + 1.7 * out(ring / .5)), 0, 7); g.stroke(); }
   drawCoin(k, V, C.z, land);
   /* 태그라인: 글자마다 아래에서 */
-  g.font = `800 86px "Noto Sans KR"`; const sp = 12, ws = [...TAG].map(s => g.measureText(s).width + sp), tw = ws.reduce((a, b) => a + b) - sp; let x = CX - tw / 2;
+  g.font = `800 86px "Noto Sans KR"`; const sp = 12, ws = [...TAG].map(s => g.measureText(s).width + sp), tw = ws.reduce((a, b) => a + b, 0) - sp; let x = CX - tw / 2;
   [...TAG].forEach((s, i) => { const u = t - 3.52 - i * .045, e = spring(u, 1.8, 9); if (u > 0) { g.save(); g.globalAlpha = P(u, 0, .12); g.translate(V.X(x), V.Y(BASE - 128 - (1 - e) * 46)); g.scale(C.z, C.z); g.fillStyle = NAVY; g.fillText(s, 0, 0); g.restore(); } x += ws[i]; });
   /* 마지막 반짝임 */
   const f = P(t, 4.18, 4.62); if (f > 0 && f < 1) { const s = Math.sin(Math.PI * f) * 46 * C.z; g.save(); g.translate(V.X(L.ox + L.r * .62), V.Y(L.oy + L.r * .66)); g.rotate(f * 1.2); g.fillStyle = '#FFFFFF'; g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? .2 : 1, a = i * Math.PI / 4; g.lineTo(Math.cos(a) * s * q, Math.sin(a) * s * q); } g.fill(); g.restore(); }
   g.fillStyle = g.createPattern(noise, 'repeat'); g.fillRect(0, 0, W, H);   // 고정 입자: 하늘색 띠 방지(움직이면 파일이 20배 커진다)
 }
 window.OPENER = { W, H, DURATION: DUR, ready: false, seek: render };
-Promise.all([document.fonts.load(`${FS}px "Black Han Sans"`, NAME), document.fonts.load('800 86px "Noto Sans KR"', TAG)]).then(() => {
+Promise.all([document.fonts.load(`${FS}px "Black Han Sans"`, NAME), TAG && document.fonts.load('800 86px "Noto Sans KR"', TAG)]).then(() => {
   layout(); render(0); OPENER.ready = true;
   if (!/clean=1/.test(location.search)) { const s = performance.now(); (function loop() { render((performance.now() - s) / 1000 % (DUR + .6)); requestAnimationFrame(loop); })(); }
 });

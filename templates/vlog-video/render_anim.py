@@ -6,7 +6,7 @@ import json, os, sys, subprocess, shutil
 A = os.path.dirname(os.path.abspath(__file__))
 TTF = '/tmp/claude-0/-home-user-4th/1b6b0142-36e0-5974-9570-7e66779ccf2f/scratchpad/ttf'
 FPS = 30
-CH = '이라도시 | 재테크 일상'
+CH = '이라도시'
 
 SCENES = {
  'title': dict(dur=8.1, bg='bg_sea.jpg', label='당일치기 브이로그', kw=['대마도에서', '마운자로 직접 받기'],

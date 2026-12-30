@@ -4,6 +4,8 @@
 
 유튜브 채널 운영 스킬(`youtube-studio`)의 원본 저장소. 사용법은 README.md 참고.
 
+**채널 이름은 "이라도시" 하나만 쓴다**(사용자 2026-12-30). 예전 이름 뒤에 붙던 문구는 영상·썸네일·자막·문서 어디에도 넣지 않는다.
+
 ## 구조
 
 - `skills/youtube-studio/`: 스킬 원본. `.claude/skills/youtube-studio` 는 이 폴더를 가리키는 심볼릭 링크이므로 원본만 수정한다.
@@ -13,7 +15,7 @@
 - `templates/vlog-video/`: 브이로그 영상 제작 틀(모션그래픽·본편 이어 붙이기·세로 예고). 새 영상을 같은 스타일로 만들 때 `media/<편>/` 로 복사해 쓴다. 사용법은 그 폴더의 README.md.
 - `templates/slide-video/`: 조사형 슬라이드 영상 제작 틀(PDF 슬라이드 → 직접 녹음 → 모션그래픽·자막 영상). 칭다오 마운자로 1·2편 방식. 사용법은 그 폴더의 README.md.
 - `templates/comic-video/`: 만화풍 "직업 현실 정산" 영상 제작 틀(웹툰 컷 → 타입캐스트 나레이션·받아쓰기 점검 → 숫자 패널·자막·BGM 본편 → 실사 썸네일·쇼츠). 2탄·3탄·4탄 방식(4탄 실제 파일은 `examples/ep4/`). 사용법은 그 폴더의 README.md.
-- `templates/channel-opening/`: "이라도시 | 재테크 일상" 채널 오프닝 5초(16:9, 60fps). 그림 `index.html`, 소리 `sound.py`(직접 합성). 이름·문구는 `index.html` 의 `NAME`·`TAG`. 출력은 `skills/bang-motion/scripts/render_pw.cjs mp4`.
+- `templates/channel-opening/`: "이라도시" 채널 오프닝 5초(16:9, 60fps). 그림 `index.html`, 소리 `sound.py`(직접 합성). 이름·문구는 `index.html` 의 `NAME`·`TAG`. 출력은 `skills/bang-motion/scripts/render_pw.cjs mp4`.
 - `RULES.md`: 직업 현실 정산 시리즈 규칙 요약(제작 순서·대본·그림·쇼츠·공통·대본/프롬프트 검토 방법). **어느 채팅에서든 이 시리즈 일을 시작하기 전에 먼저 읽는다.** 규칙이 바뀌면 함께 고친다.
 - `CHECKLIST.md`: 단계별 점검표(대본·프롬프트·그림·글자 넣기·조립·쇼츠). **단계가 끝날 때마다 해당 항목을 전부 ○/×로 적어 보고·Muse 메일에 붙인다.** 규칙을 더하면 story-video.md·RULES.md·이 표를 같은 커밋에서 고친다(2026-12-19).
 - `STYLE.md`: 말투·표현 가이드(Lee가 고친 표현을 "쓰지 않는다 → 쓴다" 짝으로 모음, 내기 전 점검 명령). **대본·쇼츠·썸네일 문구를 쓰기 전에 RULES.md와 함께 먼저 읽는다.** 새로 지적받으면 같은 날 더하고 커밋한 뒤 몽실이에게 알린다.

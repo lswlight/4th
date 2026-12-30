@@ -39,7 +39,7 @@ def tag_png(text):
     if text:
         f=F(900,44); tw=d.textlength(text,font=f); x=(W-tw-48)/2
         d.rounded_rectangle((x,VY-96,x+tw+48,VY-24),18,fill=(225,30,60)); d.text((x+24,VY-92),text,font=f,fill=WHT)
-    f=F(900,40); t='이라도시 | 재테크 일상'; tw=d.textlength(t,font=f)
+    f=F(900,40); t='이라도시'; tw=d.textlength(t,font=f)
     d.text(((W-tw)/2,H-150),t,font=f,fill=WHT,stroke_width=4,stroke_fill=BLK)
     return im
 def card_png():
@@ -54,7 +54,7 @@ def card_png():
     c('배편 6.9만 + 처방·배송 4만엔',930,F(900,48),(225,235,245),5)
     f=F(900,54); t='전체 과정은 유튜브 3편에서'; tw=d.textlength(t,font=f); x=(W-tw-60)/2
     d.rounded_rectangle((x,1060,x+tw+60,1160),24,fill=YEL); d.text((x+30,1072),t,font=f,fill=(15,15,15))
-    f=F(900,40); t='이라도시 | 재테크 일상'; tw=d.textlength(t,font=f); d.text(((W-tw)/2,H-150),t,font=f,fill=WHT,stroke_width=4,stroke_fill=BLK)
+    f=F(900,40); t='이라도시'; tw=d.textlength(t,font=f); d.text(((W-tw)/2,H-150),t,font=f,fill=WHT,stroke_width=4,stroke_fill=BLK)
     return bg
 outs=[]
 for i,s in enumerate(SEGS):
