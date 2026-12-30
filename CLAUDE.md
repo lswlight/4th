@@ -7,6 +7,8 @@
 ## 구조
 
 - `skills/youtube-studio/`: 스킬 원본. `.claude/skills/youtube-studio` 는 이 폴더를 가리키는 심볼릭 링크이므로 원본만 수정한다.
+- `skills/claude-drawing/`: 코드로 그림을 그리는 스킬(화풍 83가지, 크레딧 0). 원본 cloveric/claude-drawing-skill(MIT).
+- `skills/bang-motion/`: HTML·GSAP 모션그래픽과 MP4 출력 스킬. 직업 현실 정산에서는 숫자·구조 설명 그래픽에만 쓰고 `RULES.md` 가 우선한다. 원본 bangtutorial/bang-motion(MIT).
 - `dist/youtube-studio.zip`: claude.ai 업로드용 패키지. 직접 수정하지 말고 `./build.sh` 로 다시 만든다.
 - `templates/vlog-video/`: 브이로그 영상 제작 틀(모션그래픽·본편 이어 붙이기·세로 예고). 새 영상을 같은 스타일로 만들 때 `media/<편>/` 로 복사해 쓴다. 사용법은 그 폴더의 README.md.
 - `templates/slide-video/`: 조사형 슬라이드 영상 제작 틀(PDF 슬라이드 → 직접 녹음 → 모션그래픽·자막 영상). 칭다오 마운자로 1·2편 방식. 사용법은 그 폴더의 README.md.
