@@ -19,7 +19,7 @@ description: HTML로 만든 화면 부품 수백 가지(휴대폰 대화창, 알
 4. 한글로 고치기: `NotoKR` 글꼴을 등록해 쓰고, `word-break: keep-all`, 글씨는 34px 이상. 영어 견본 글(Message, Delivered 등)과 HyperFrames·실제 회사 로고를 모두 바꾸거나 지운다.
 
 ## 점검과 뽑기
-- `hf.sh check` → 오류 0. `hf.sh snapshot --at 1.8,4,7 --no-end -o snaps` → `snaps/contact-sheet.jpg` 를 연다. 글이 잘리거나 영어가 남았는지 본다.
+- `hf.sh check` → 오류 0. `hf.sh snapshot --at 1.8,4,7 --no-end -o snaps` → `snaps/contact-sheet.jpg` 를 연다. 글이 잘리거나 영어가 남았는지 본다. `check` 는 겹침을 놓칠 수 있다(원본 대화창은 "입력 중" 점이 말풍선 위에 1초쯤 겹쳤는데도 통과했다). 뽑은 MP4를 1초에 5장씩 펼쳐 움직이는 중간도 본다. `hf.sh add chat-thread` 로 원본을 새로 받지 말고 고쳐 둔 `assets/chat` 을 쓴다.
 - `hf.sh render -o 결과.mp4` (12초 세로 영상이 약 7초 걸렸다).
 
 ## 주의

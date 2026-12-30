@@ -633,11 +633,17 @@
                       at,
                     );
                   } else {
-                    tl.to(items[i].el, { y: yK[i], duration: 1.0, ease: "expo.out" }, at);
+                    // 새 말풍선이 뜨기 전에 앞 대화를 먼저 올려 겹치지 않게 한다
+                    tl.to(items[i].el, { y: yK[i], duration: 0.22, ease: "power2.out" }, at - 0.2);
                   }
                 }
                 if (dotsItem && item.side === "recv" && item.kind !== "emoji" && k2 > 0) {
                   var dAt = Math.max(starts[k2 - 1] + 0.35, at - beat * 0.55);
+                  // 입력 중 점이 앉을 자리만큼 앞 대화를 올린다
+                  var up = viewH - dotsH - gap - (yK[k2 - 1] + heights[k2 - 1] + (heights[k2] + gap));
+                  for (var m = 0; m < k2; m += 1) {
+                    tl.to(items[m].el, { y: yK[m] + heights[k2] + gap + up, duration: 0.18, ease: "power2.out" }, dAt - 0.18);
+                  }
                   tl.set(dotsItem, { y: viewH - dotsH }, dAt);
                   tl.set(dotsItem, { autoAlpha: 1 }, dAt);
                   tl.set(dotsItem, { autoAlpha: 0 }, at);
