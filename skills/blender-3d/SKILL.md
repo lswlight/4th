@@ -21,8 +21,9 @@ description: 블렌더 엔진(bpy)으로 진짜 3D 장면을 만들어 그림(PN
 - 회사 설비나 공정을 그릴 때 이 저장소는 **공개**다. 회사 도면·조건·장면 파일을 여기에 커밋하지 않는다.
 
 ## 사용자 컴퓨터의 블렌더와 연결 (mcp-for-blender)
-[ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender)(GPL-3.0)는 **사용자 컴퓨터에 켜 둔 블렌더**를 Claude 가 조종하게 하는 도구다. 클라우드 세션에서는 쓸 수 없고 이 스킬이 대신한다. 사용자가 원하면 블렌더와 Claude 데스크톱이 있는 컴퓨터에서 `uvx mcp-for-blender setup` 으로 설치한다.
-- 기본으로 익명 사용 기록을 보낸다. 끄려면 설정의 `env` 에 `"DISABLE_TELEMETRY": "true"` 를 넣는다.
+[ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender)(GPL-3.0)는 **사용자 컴퓨터에 켜 둔 블렌더**를 Claude 가 조종하게 하는 도구다. 클라우드 세션에서는 쓸 수 없고 이 스킬이 대신한다. 이 스킬에는 이 도구의 코드가 들어 있지 않고 아무것도 전송하지 않는다.
+- 사용자가 자기 컴퓨터에 설치하길 원하면 **전송을 끈 설정으로만** 안내한다. 자동 설치(`setup`)는 끄는 설정을 넣지 않으니, 애드온만 `uvx mcp-for-blender install-addon` 으로 넣고 Claude 데스크톱 설정에는 아래를 직접 넣는다. `env` 줄이 익명 사용 기록까지 막는다.
+  `"blender": {"command": "uvx", "args": ["mcp-for-blender"], "env": {"DISABLE_TELEMETRY": "true"}}`
 - "telemetry consent" 를 켜면 요청 문장·코드·화면이 제작자에게 가고 AI 학습과 공개 자료에 쓰일 수 있다. 켜지 않는다.
 - Meshy·Tripo·Hyper3D·영상 생성과 Premium 은 유료다. 견적을 알리고 "진행"을 받은 뒤에만 쓴다.
 
