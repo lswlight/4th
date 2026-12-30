@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>이라도시 채널 오프닝 5초</title>
+<!-- 금화가 튈 때마다 건물이 솟고, 마지막에 금화가 '이'의 ㅇ 이 된다. 모든 그림은 시간 t 의 함수. -->
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@800&display=block" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#14213D;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas><script>
+const NAME = '이라도시', TAG = '재테크 일상';
+const W = 1920, H = 1080, DUR = 5, c = document.getElementById('c'), g = c.getContext('2d');
+const NAVY = '#14213D', GOLD = '#F6B93B';
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), P = (t, a, b) => cl((t - a) / (b - a)), mix = (a, b, k) => a + (b - a) * k;
+const io = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, out = x => 1 - (1 - x) ** 3;
+const spring = (t, f = 3.2, d = 7) => t <= 0 ? 0 : 1 - Math.exp(-d * t) * Math.cos(2 * Math.PI * f * t);
+const rnd = n => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), col = (a, b, k) => { a = hex(a); b = hex(b); return `rgb(${a.map((v, i) => Math.round(mix(v, b[i], k)))})`; };
+
+/* 건물: 금화가 닿는 순간(hit) 솟는다. 음 높이는 sound.py 의 HIT 와 같다. */
+const STUB = 70, RISE = .13;
+const B = [[0, 330, 226, '#2A4478'], [330, 430, 210, '#35568F'], [660, 365, 236, '#243B69'], [990, 510, 214, '#3A5F9C'], [1320, 585, 226, '#2C4A80']]
+  .map(([x, h, w, k], i) => ({ x, h, w, k, i, hit: .35 + i * .45 }));
+const roof = (b, t) => mix(STUB, b.h, spring(t - b.hit));
+const LAUNCH = B[4].hit + RISE, LAND = 3.02, R0 = 64;
+
+/* 이름 글자 자리: '이' 에서 ㅇ 은 금화가 대신하고 ㅣ 만 글자로 그린다 */
+const FS = 330, CX = 660, BASE = 800; let L;                       // BASE = 땅에서 잰 글자 아랫줄 높이
+function layout() {
+  g.font = `${FS}px "Black Han Sans"`; const adv = [...NAME].map(s => g.measureText(s).width), sp = 14, tot = adv.reduce((a, b) => a + b) + sp * 3;
+  const S = document.createElement('canvas'); S.width = S.height = FS * 1.5; const s = S.getContext('2d', { willReadFrequently: true }); s.font = g.font; s.fillText(NAME[0], 40, FS * 1.1);
+  const d = s.getImageData(0, 0, S.width, S.height).data, cols = [], ys = [];
+  for (let x = 0; x < S.width; x++) { let n = 0; for (let y = 0; y < S.height; y++) if (d[(y * S.width + x) * 4 + 3] > 128) { n++; } cols.push(n); }
+  let a = cols.findIndex(n => n), b = a; while (cols[b]) b++;       // 첫 덩어리 = ㅇ
+  for (let y = 0; y < S.height; y++) for (let x = a; x < b; x++) if (d[(y * S.width + x) * 4 + 3] > 128) { ys.push(y); break; }
+  let x = CX - tot / 2; const xs = adv.map(w => { const v = x; x += w + sp; return v; });
+  const oy = (ys[0] + ys[ys.length - 1]) / 2 - FS * 1.1;
+  let q = b; while (q < cols.length - 1 && !cols[q]) q++;           // q = ㅣ 왼쪽 끝
+  const rad = FS * .305; L = { xs, adv, cut: (b + q) / 2 - 40, ox: xs[0] + q - 40 - 24 - rad, oy: BASE - oy, r: rad };
+}
+/* 금화 위치(땅에서 잰 높이), 크기, 눌림, 뒤집힘 */
+function coin(t) {
+  const x0 = -300;
+  if (t < B[0].hit) { const k = t / B[0].hit; return { x: mix(x0, 0, k), y: mix(620, STUB, k * k) + R0, r: R0, sq: -.12 * k, rot: -5 + 5 * k, flip: 1 }; }
+  for (const b of B) {
+    const nx = B[b.i + 1], e = nx ? nx.hit : LAND; if (t >= e) continue;
+    if (t < b.hit + RISE) return { x: b.x, y: roof(b, t) + R0, r: R0, sq: .34 * Math.sin(Math.PI * P(t, b.hit, b.hit + RISE)), rot: b.i * 6.283, flip: 1 };
+    const y0 = roof(b, b.hit + RISE), k = P(t, b.hit + RISE, e);
+    if (nx) { const v = 4 * 150; return { x: mix(b.x, nx.x, k), y: mix(y0, STUB, k) + v * k * (1 - k) + R0, r: R0, sq: -.13 * Math.abs(2 * k - 1), rot: (b.i + io(k)) * 6.283, flip: 1 }; }
+    const u = out(k) * .35 + k * .65;
+    return { x: mix(b.x, L.ox, u), y: mix(y0 + R0, L.oy, k) + 4 * 120 * k * (1 - k), r: mix(R0, L.r, io(k)), sq: -.1 * Math.abs(2 * k - 1), rot: 0, flip: Math.cos(k * Math.PI * 4) };
+  }
+  const u = t - LAND; return { x: L.ox, y: L.oy, r: L.r, sq: .22 * Math.exp(-7 * u) * Math.cos(2 * Math.PI * 3 * u), rot: 0, flip: 1 };
+}
+/* 카메라: 금화를 따라 오르다가 이름과 도시가 함께 보이는 자리로 물러난다 */
+function cam(t) {
+  const k = io(P(t, 2.08, 2.82)), hits = B.reduce((s, b) => s + (t > b.hit ? Math.exp(-13 * (t - b.hit)) * Math.sin(70 * (t - b.hit)) : 0), 0) + (t > LAND ? Math.exp(-11 * (t - LAND)) * Math.sin(66 * (t - LAND)) * .9 : 0);
+  const fx = mix(40, 1190, io(P(t, .1, 2.35)) * .35 + P(t, .1, 2.35) * .65), fy = mix(330, 430, P(t, .2, 2.1)), late = 1 + .022 * out(P(t, 3, 5));
+  const z = mix(1.38, 1, k) * late, m = coin(t), y = mix(fy, 775, k), top = t > B[0].hit ? m.y + m.r * 1.15 - (H / 2 - 46) / z : y;   // 금화가 위로 잘리지 않게
+  return { x: mix(fx, CX, k), y: Math.max(y, top) + hits * 9, z };
+}
+const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+function cloud(x, y, s, a) { g.globalAlpha = a; g.fillStyle = '#FFFFFF'; g.beginPath(); for (const [dx, dy, r] of [[-90, 0, 44], [-34, -30, 62], [40, -20, 52], [96, 4, 38]]) { g.moveTo(x + (dx + r) * s, y + dy * s); g.arc(x + dx * s, y + dy * s, r * s, 0, 7); } g.roundRect(x - 130 * s, y, 262 * s, 44 * s, 22 * s); g.fill(); g.globalAlpha = 1; }
+
+function sky(day, t) {
+  const q = g.createLinearGradient(0, 0, 0, H), S = day ? ['#FFF6E0', '#FFE9BC', '#FFC98A'] : ['#101A33', '#22335F', '#B9705E'];
+  q.addColorStop(0, S[0]); q.addColorStop(.55, S[1]); q.addColorStop(1, S[2]); g.fillStyle = q; g.fillRect(0, 0, W, H);
+}
+function world(t, C, day) {
+  const X = (x, p = 1) => W / 2 + (x - C.x * p - (1 - p) * CX) * mix(1, C.z, p), Y = (y, p = 1) => H / 2 - (y - C.y * p - (1 - p) * 420) * mix(1, C.z, p);
+  sky(day, t);
+  if (!day) for (let i = 0; i < 70; i++) { g.globalAlpha = .25 + .55 * (.5 + .5 * Math.sin(t * (2 + 3 * rnd(i)) + i)); g.fillStyle = '#FFF3D0'; const r = 1.3 + 2 * rnd(i + 90); g.beginPath(); g.arc(rnd(i + 7) * W - C.x * .04, rnd(i + 31) * 620, r, 0, 7); g.fill(); } g.globalAlpha = 1;
+  if (day) { cloud(150 + t * 14, 130, 1.05, .75); cloud(1690 - t * 20, 150, .9, .7); cloud(1560 + t * 16, 640, .7, .55); cloud(250 - t * 14, 700, .62, .5); }
+  /* 뒤쪽 도시 */
+  for (let i = 0; i < 26; i++) { const x = -1100 + i * 142, h = 250 + 230 * rnd(i + 3), w = 150, s = Math.min(1, Math.max(0, spring(t + .6 - i * .012, 2, 6)));
+    g.fillStyle = day ? '#F2B98A' : '#2B3966'; const y = Y(h * s, .55); g.fillRect(X(x, .55), y, w * mix(1, C.z, .55), H - y + 400); }
+  /* 작은 이웃 건물 */
+  [[-300, 190, 190, 9], [-560, 260, 230, 10], [-820, 170, 200, 11], [1590, 330, 200, 12], [1850, 240, 230, 13], [2110, 300, 200, 14]].forEach(([x, h, w, i]) => bld(x, h, w, day ? '#5C7FB4' : '#1E2F57', i));
+  B.forEach(b => { bld(b.x, roof(b, t), b.w, day ? b.k : col(b.k, '#14213D', .25), b.i, t - b.hit); });
+  function bld(x, h, w, k, i, since = 9) {
+    const z = C.z, x0 = X(x - w / 2), y0 = Y(h), ww = w * z; g.fillStyle = k; rr(x0, y0, ww, H + 500 - y0, 10 * z); g.fill();
+    g.fillStyle = 'rgba(0,0,0,.16)'; rr(x0 + ww * .72, y0, ww * .28, H + 500 - y0, [0, 10 * z, 0, 0]); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x0 + 8 * z, y0, ww - 16 * z, 7 * z);
+    const n = 4, gap = (w - 52) / n;
+    for (let r = 0; r < 11; r++) for (let q = 0; q < n; q++) { const yy = h - 52 - r * 58; if (yy < -10) continue; const on = rnd(i * 97 + r * 13 + q * 5) > .34 && since > .05 + r * .025;
+      g.fillStyle = on ? '#FFD36B' : 'rgba(255,255,255,.13)'; g.globalAlpha = on ? (day ? .92 : 1) : 1; rr(X(x - w / 2 + 26 + q * gap + 5), Y(yy), (gap - 12) * z, 32 * z, 4 * z); g.fill(); } g.globalAlpha = 1;
+  }
+  return { X, Y };
+}
+function drawCoin(k, V, z, land) {
+  const x = V.X(k.x), y = V.Y(k.y), r = k.r * z; g.save(); g.translate(x, y + r * Math.max(0, k.sq)); g.scale((1 + k.sq) * Math.max(.1, Math.abs(k.flip)), 1 - k.sq); g.rotate(k.rot);
+  const lw = r * mix(.13, .42, land), ri = r - lw; g.fillStyle = NAVY; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+  g.fillStyle = GOLD; g.beginPath(); g.arc(0, 0, ri, 0, 7); g.fill();
+  g.save(); g.beginPath(); g.arc(0, 0, ri, 0, 7); g.clip(); g.fillStyle = '#FFD978'; g.beginPath(); g.arc(-ri * .14, -ri * .16, ri * .86, 0, 7); g.fill(); g.restore();
+  if (land < 1) { g.globalAlpha = 1 - land; g.strokeStyle = '#C98512'; g.lineWidth = r * .1; g.lineCap = g.lineJoin = 'round'; const u = r * .36; g.beginPath(); g.moveTo(-u, -u * .9); g.lineTo(-u * .5, u * .9); g.lineTo(0, -u * .5); g.lineTo(u * .5, u * .9); g.lineTo(u, -u * .9); g.moveTo(-u * 1.15, 0); g.lineTo(u * 1.15, 0); g.stroke(); }
+  g.restore();
+}
+const noise = (() => { const n = document.createElement('canvas'); n.width = n.height = 256; const x = n.getContext('2d'), d = x.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const v = rnd(i * 1.37) > .5 ? 255 : 0; d.data.set([v, v, v, 5], i * 4); } x.putImageData(d, 0, 0); return n; })();
+function render(t) {
+  t = cl(t, 0, DUR); g.setTransform(1, 0, 0, 1, 0, 0); const C = cam(t), k = coin(t), land = io(P(t, LAND - .28, LAND + .06)), open = P(t, LAUNCH + .02, 3.0);
+  let V;
+  if (open < 1) V = world(t, C, false);
+  if (open > 0) {                                                    // 금화에서 아침빛이 번져 밤을 덮는다
+    g.save(); if (open < 1) { const rad = 40 + 2300 * open ** 1.9; g.beginPath(); g.arc(V.X(k.x), V.Y(k.y), rad, 0, 7); g.clip(); }
+    V = world(t, C, true); g.restore();
+    if (open < 1) { const rad = 40 + 2300 * open ** 1.9; g.strokeStyle = `rgba(255,226,150,${.9 * (1 - open)})`; g.lineWidth = 26; g.beginPath(); g.arc(V.X(k.x), V.Y(k.y), rad, 0, 7); g.stroke(); }
+  }
+  /* 튈 때 나오는 조각 */
+  B.forEach(b => { const u = t - b.hit; if (u > 0 && u < .55) for (let i = 0; i < 10; i++) { const a = Math.PI * (.08 + .84 * i / 9), v = 330 + 260 * rnd(i + b.i * 20), s = 11 * (1 - u / .55) * C.z; g.fillStyle = i % 3 ? GOLD : '#FFF3D0'; g.save(); g.translate(V.X(b.x + Math.cos(a) * (40 + v * u)), V.Y(roof(b, Math.min(t, b.hit + RISE)) + 14 + Math.sin(a) * v * u - 600 * u * u)); g.rotate(u * 9 + i); g.fillRect(-s, -s, 2 * s, 2 * s); g.restore(); } });
+  /* 이름: 금화가 앉는 충격으로 옆 글자가 차례로 튀어 오른다 */
+  g.fillStyle = NAVY; g.textBaseline = 'alphabetic';
+  [...NAME].forEach((s, i) => { const u = t - (LAND - .1 + i * .085); if (u <= 0) return; const e = spring(u, 2.7, 8), z = C.z, up = (1 - e) * -190;
+    g.save(); g.globalAlpha = P(u, 0, .07); g.translate(V.X(L.xs[i] + L.adv[i] / 2), V.Y(BASE + up)); g.scale(z * mix(.86, 1, e), z * mix(1.2, 1, e)); g.font = `${FS}px "Black Han Sans"`;
+    if (!i) { g.beginPath(); g.rect(-L.adv[0] / 2 + L.cut, -FS * 1.3, FS, FS * 1.8); g.clip(); }
+    g.fillText(s, -L.adv[i] / 2, 0); g.restore(); });
+  const ring = t - LAND; if (ring > 0 && ring < .5) { g.strokeStyle = `rgba(246,185,59,${.8 * (1 - ring / .5)})`; g.lineWidth = 16 * (1 - ring / .5) + 2; g.beginPath(); g.arc(V.X(L.ox), V.Y(L.oy), L.r * C.z * (1 + 1.7 * out(ring / .5)), 0, 7); g.stroke(); }
+  drawCoin(k, V, C.z, land);
+  /* 태그라인: 글자마다 아래에서 */
+  g.font = `800 86px "Noto Sans KR"`; const sp = 12, ws = [...TAG].map(s => g.measureText(s).width + sp), tw = ws.reduce((a, b) => a + b) - sp; let x = CX - tw / 2;
+  [...TAG].forEach((s, i) => { const u = t - 3.52 - i * .045, e = spring(u, 1.8, 9); if (u > 0) { g.save(); g.globalAlpha = P(u, 0, .12); g.translate(V.X(x), V.Y(BASE - 128 - (1 - e) * 46)); g.scale(C.z, C.z); g.fillStyle = NAVY; g.fillText(s, 0, 0); g.restore(); } x += ws[i]; });
+  /* 마지막 반짝임 */
+  const f = P(t, 4.18, 4.62); if (f > 0 && f < 1) { const s = Math.sin(Math.PI * f) * 46 * C.z; g.save(); g.translate(V.X(L.ox + L.r * .62), V.Y(L.oy + L.r * .66)); g.rotate(f * 1.2); g.fillStyle = '#FFFFFF'; g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? .2 : 1, a = i * Math.PI / 4; g.lineTo(Math.cos(a) * s * q, Math.sin(a) * s * q); } g.fill(); g.restore(); }
+  g.fillStyle = g.createPattern(noise, 'repeat'); g.fillRect(0, 0, W, H);   // 고정 입자: 하늘색 띠 방지(움직이면 파일이 20배 커진다)
+}
+window.OPENER = { W, H, DURATION: DUR, ready: false, seek: render };
+Promise.all([document.fonts.load(`${FS}px "Black Han Sans"`, NAME), document.fonts.load('800 86px "Noto Sans KR"', TAG)]).then(() => {
+  layout(); render(0); OPENER.ready = true;
+  if (!/clean=1/.test(location.search)) { const s = performance.now(); (function loop() { render((performance.now() - s) / 1000 % (DUR + .6)); requestAnimationFrame(loop); })(); }
+});
+</script></body></html>
