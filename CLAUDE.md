@@ -14,7 +14,8 @@
 - `skills/manim-graphics/`: manim으로 숫자·계산 설명 애니메이션(막대·금액 변화·그래프)을 만드는 스킬. 처음 쓸 때 자동 설치된다. 크레딧 0.
 - `skills/superpowers/`: 프로그램 개발 절차 모음. 사용자가 `/superpowers` 로 부를 때만 쓴다. 원본 obra/superpowers(MIT).
 - `skills/pixelfx/`: 도트 이펙트 244가지를 배경 투명 영상으로 뽑아 얹는 스킬. 도트 느낌을 요청할 때만 쓴다. 원본 patch-gg/pixelfx(MIT), 처음 쓸 때 받는다.
-- **추가 스킬은 필요한 것 하나만 골라 쓴다**(사용자 2026-12-30): 숫자·계산 설명 = manim-graphics, 글자 연출·화려한 모션 = bang-motion, 멈춘 그림 = claude-drawing, 도트 이펙트 = pixelfx, 개발 절차 = superpowers(직접 부를 때만). 필요 없는 일에는 켜지 않는다.
+- `skills/shotcraft/`: 광고·제품 소개 느낌의 카메라 샷 150가지(Remotion)에서 하나를 골라 한글로 고쳐 뽑는 스킬. 원본 Vincentwei1021/video-shotcraft(Apache-2.0), 처음 쓸 때 받는다. 자매 프로젝트 video-talkcraft 는 비상업용이라 쓰지 않는다.
+- **추가 스킬은 필요한 것 하나만 골라 쓴다**(사용자 2026-12-30): 숫자·계산 설명 = manim-graphics, 글자 연출·화려한 모션 = bang-motion, 멈춘 그림 = claude-drawing, 도트 이펙트 = pixelfx, 제품·앱 화면 샷과 제목 카드 = shotcraft, 개발 절차 = superpowers(직접 부를 때만). 필요 없는 일에는 켜지 않는다.
 - `dist/youtube-studio.zip`: claude.ai 업로드용 패키지. 직접 수정하지 말고 `./build.sh` 로 다시 만든다.
 - `templates/vlog-video/`: 브이로그 영상 제작 틀(모션그래픽·본편 이어 붙이기·세로 예고). 새 영상을 같은 스타일로 만들 때 `media/<편>/` 로 복사해 쓴다. 사용법은 그 폴더의 README.md.
 - `templates/slide-video/`: 조사형 슬라이드 영상 제작 틀(PDF 슬라이드 → 직접 녹음 → 모션그래픽·자막 영상). 칭다오 마운자로 1·2편 방식. 사용법은 그 폴더의 README.md.
