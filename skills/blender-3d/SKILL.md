@@ -1,12 +1,13 @@
 ---
 name: blender-3d
-description: 블렌더 엔진(bpy)으로 진짜 3D 장면을 만들어 그림(PNG)이나 짧은 영상(MP4)으로 뽑는 스킬(크레딧 0). 입체 막대·물건·기계 구조·단면·로고를 조명과 그림자까지 넣어 보여 주고 카메라를 움직일 때 쓴다. "3D로 만들어줘", "블렌더", "입체로 보여줘", "카메라가 도는 3D 장면"이라고 할 때 쓴다. 평면 숫자 그래픽은 manim-graphics, 글자 연출은 bang-motion, 앱·제품 화면 샷은 shotcraft 가 훨씬 빠르다. 사람 캐릭터나 실사 인물은 만들지 못한다.
+description: 블렌더 엔진(bpy)으로 진짜 3D 장면을 만들어 그림(PNG)이나 짧은 영상(MP4)으로 뽑는 스킬(크레딧 0). 입체 막대·물건·기계 구조·단면·로고를 조명과 그림자까지 넣어 보여 주고 카메라를 움직일 때, 물건이 떨어지고 부딪치고 쌓이는 물리 장면에 쓴다. "3D로 만들어줘", "블렌더", "입체로 보여줘", "카메라가 도는 3D 장면"이라고 할 때 쓴다. 평면 숫자 그래픽은 manim-graphics, 글자 연출은 bang-motion, 앱·제품 화면 샷은 shotcraft 가 훨씬 빠르다. 사람 캐릭터나 실사 인물은 만들지 못한다.
 ---
 
 # blender-3d
 
 ## 쓰는 법
 1. `assets/bars.py`(입체 월급 막대)를 작업 폴더에 복사해 고친다. 도우미는 `scripts/kit.py`: `start` `mat` `box` `cyl` `text` `light` `camera` `key` `finish`. 더 필요한 것은 `bpy` 를 직접 쓴다.
+   - 떨어지고 부딪치는 장면은 `assets/drop.py` 를 고친다. `physics(물체)` 를 붙이고 `finish()` 앞에 `bake()` 를 부른다. 바닥은 `start(floor=None)` 으로 빼고 `physics(상자, moving=False)` 한 장만 둔다(두 장이 겹치면 까맣게 나온다).
 2. 빠르게 보기: `Q=low bash <스킬>/scripts/run.sh 장면.py still 60 점검.png` → 열어서 겹침, 글자 읽힘, 잘림을 본다. 처음·중간·끝 프레임을 모두 본다.
 3. 뽑기: `bash <스킬>/scripts/run.sh 장면.py mp4 결과.mp4` (기본 1280×720, `Q=high` 1920×1080, 세로는 `TALL=1`). 소리 없음.
 
@@ -28,4 +29,6 @@ description: 블렌더 엔진(bpy)으로 진짜 3D 장면을 만들어 그림(PN
 - Meshy·Tripo·Hyper3D·영상 생성과 Premium 은 유료다. 견적을 알리고 "진행"을 받은 뒤에만 쓴다.
 
 ## 출처
+물리 장면은 [react-three-rapier](https://github.com/pmndrs/react-three-rapier)(MIT) 를 검토한 뒤 블렌더의 물리 기능으로 대신했다. 그 도구는 웹사이트·웹 게임을 만들 때만 필요하다.
+
 엔진은 PyPI 의 `bpy` 5.3.1(블렌더 재단, GPL)이고 처음 쓸 때 `~/.cache/blender-venv` 에 받는다(1GB쯤). 만든 그림과 영상에는 GPL 이 적용되지 않는다. 도우미와 보기는 이 채널용으로 새로 썼다.

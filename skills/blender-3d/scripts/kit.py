@@ -41,3 +41,13 @@ def finish():
         out = os.path.abspath(sys.argv[2]); d = tempfile.mkdtemp(); r.filepath = d + '/'; bpy.ops.render.render(animation=True)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(r.fps), '-start_number', str(s.frame_start), '-i', d + '/%04d.png', '-c:v', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], check=True); shutil.rmtree(d)
     print(f'{out}  {w}x{h}  {time.time() - a:.0f}초 걸림')
+def physics(o, moving=True, mass=1, bounce=.3, friction=.6, shape='CONVEX_HULL'):
+    """물체가 떨어지고 부딪치게 한다. 바닥·벽은 moving=False. 크기는 먼저 정하고 부른다."""
+    s = bpy.context.scene
+    if not s.rigidbody_world: bpy.ops.rigidbody.world_add(); s.rigidbody_world.point_cache.frame_end = s.frame_end; s.rigidbody_world.substeps_per_frame = 20
+    bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    bpy.ops.rigidbody.object_add(type='ACTIVE' if moving else 'PASSIVE'); r = o.rigid_body; r.mass = mass; r.restitution = bounce; r.friction = friction; r.collision_shape = shape if moving else 'BOX'; r.use_margin = True; r.collision_margin = .005; return o
+def bake():
+    """물리 계산을 미리 한다. finish() 바로 앞에 부른다."""
+    s = bpy.context.scene
+    for f in range(s.frame_start, s.frame_end + 1): s.frame_set(f)
