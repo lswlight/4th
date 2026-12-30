@@ -14,7 +14,7 @@
 - `skills/manim-graphics/`: manim으로 숫자·계산 설명 애니메이션(막대·금액 변화·그래프)을 만드는 스킬. 처음 쓸 때 자동 설치된다. 크레딧 0.
 - `skills/superpowers/`: 프로그램 개발 절차 모음. 사용자가 `/superpowers` 로 부를 때만 쓴다. 원본 obra/superpowers(MIT).
 - `skills/pixelfx/`: 도트 이펙트 244가지를 배경 투명 영상으로 뽑아 얹는 스킬. 도트 느낌을 요청할 때만 쓴다. 원본 patch-gg/pixelfx(MIT), 처음 쓸 때 받는다.
-- `skills/shotcraft/`: 광고·제품 소개 느낌의 카메라 샷 150가지(Remotion)에서 하나를 골라 한글로 고쳐 뽑는 스킬. 원본 Vincentwei1021/video-shotcraft(Apache-2.0), 처음 쓸 때 받는다. 자매 프로젝트 video-talkcraft 는 비상업용이라 쓰지 않는다.
+- `skills/shotcraft/`: 광고·제품 소개 느낌의 카메라 샷 150가지(Remotion)에서 하나를 골라 한글로 고쳐 뽑는 스킬. 원본 Vincentwei1021/video-shotcraft(Apache-2.0), 처음 쓸 때 받는다. 그림 여러 장을 전환으로 잇는 빈 틀(`blank`)과 Remotion 공식 설명서 찾기(`guide`, remotion-dev/skills)도 여기 있다. 자매 프로젝트 video-talkcraft 는 비상업용이라 쓰지 않는다.
 - `skills/blender-3d/`: 블렌더 엔진(bpy)으로 3D 장면을 그림·짧은 영상으로 뽑는 스킬. mcp-for-blender 는 사용자 컴퓨터용이라 클라우드에서는 이것을 쓴다.
 - `skills/beat-sync/`: 음악의 박자 시각을 찾는 스킬(librosa, ISC). 음악이 이끄는 영상에만 쓴다.
 - `skills/hyperframes/`: 휴대폰 대화창·알림·단어 자막·지도 같은 화면 부품을 한글로 고쳐 뽑는 스킬(HeyGen HyperFrames, Apache-2.0). 사용 기록 전송을 끈 `scripts/hf.sh` 로만 실행한다.
