@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>이라도시 오프닝</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=block" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#0B1328;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas><script>
+const NAME='이라도시',W=1920,H=1080,DUR=5,c=document.getElementById('c'),g=c.getContext('2d'),FONT='"Black Han Sans"';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
+const io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,out=x=>1-(1-x)**4,spring=(t,f=2.4,d=7)=>t<=0?0:1-Math.exp(-d*t)*Math.cos(2*Math.PI*f*t);
+const rnd=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),col=(a,b,k)=>{a=hex(a);b=hex(b);return `rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k)))})`};
+/* C 글자만: 한 글자씩 화면을 가득 밀고 들어와 서로 눌리다가, 한 줄로 모인다 */
+const BG=['#FFD21F','#14213D','#FF5A3C','#F6F1E4'],FG=['#14213D','#FFD21F','#F6F1E4','#14213D'],HIT=[0,.5,1,1.5],FS=600;let B=[];
+function init(){g.font=FS+'px '+FONT;B=[...NAME].map(s=>{const m=g.measureText(s);return{l:m.actualBoundingBoxLeft,w:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,a:m.actualBoundingBoxAscent,h:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent}})}
+const KEY=[[0,[1,0,0,0]],[.5,[.2,.8,0,0]],[1,[.1,.18,.72,0]],[1.5,[.08,.1,.16,.66]],[2,[.55,.15,.15,.15]],[2.25,[.14,.56,.15,.15]],[2.5,[.14,.15,.56,.15]],[2.75,[.13,.15,.16,.56]],[3,[.25,.25,.25,.25]]];
+function render(t){
+  let w=KEY[0][1].slice();for(let i=1;i<KEY.length;i++){const u=t-KEY[i][0];if(u<=0)break;const e=i==8?spring(u,1.7,7):i<4?1-Math.exp(-11*u)*Math.cos(9*u):1-Math.exp(-15*u);w=w.map((v,j)=>mix(v,KEY[i][1][j],e))}
+  w=w.map(v=>Math.max(0,v));const S=w.reduce((a,b)=>a+b);w=w.map(v=>v/S*W);
+  const f=io(P(t,3.0,3.5)),m=io(P(t,3.2,3.75)),drift=1+.025*P(t,3.6,5),bg=i=>m?col(BG[i],'#FFD21F',m):BG[i];
+  g.fillStyle='#FFD21F';g.fillRect(0,0,W,H);
+  const Tw=1500,gap=34,sum=B.reduce((a,b)=>a+b.w,0),fs=(Tw-gap*3)/sum;let x=0,nx=(W-Tw)/2;
+  g.save();
+  for(let i=0,p=0;i<4;p+=w[i++])if(w[i]>1){g.fillStyle=bg(i);g.fillRect(p-1,0,w[i]+2,H)}
+  for(let i=0;i<4;i++){
+    const b=B[i],pad=Math.min(56,w[i]*.09),en=i?0:1-out(P(t,0,.35)),R0=[x+pad,56+en*1100,Math.max(1,w[i]-pad*2),H-112],hh=b.h*fs,R1=[nx,H/2-hh/2,b.w*fs,hh];
+    const r=R0.map((v,j)=>mix(v,R1[j],f));nx+=b.w*fs+gap;
+    if(w[i]>6){g.save();if(f<.02){g.beginPath();g.rect(x,0,w[i],H);g.clip()}g.translate(W/2,H/2);g.scale(mix(1,drift,f),mix(1,drift,f));g.translate(-W/2,-H/2);g.translate(r[0],r[1]);g.scale(r[2]/b.w,r[3]/b.h);g.font=FS+'px '+FONT;g.fillStyle=m?col(FG[i],'#14213D',m):FG[i];g.fillText(NAME[i],b.l,b.a);g.restore()}
+    x+=w[i]}
+  g.restore();
+  const u=P(t,3.75,4.2);if(u>0){const e=out(u),q=P(t,3.95,4.4);g.fillStyle='#FF5A3C';const a=(W-Tw*drift)/2,y=H/2+B[2].h*fs/2*drift+62;g.fillRect(a,y,Tw*drift*e,22)}
+}
+window.OPENER={W,H,DURATION:DUR,ready:false,seek:t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;render(cl(t,0,DUR))}};
+document.fonts.load('300px '+FONT,NAME).then(()=>{init();OPENER.seek(0);OPENER.ready=true;
+if(!/clean=1/.test(location.search)){const s=performance.now();(function l(){OPENER.seek((performance.now()-s)/1000%(DUR+.6));requestAnimationFrame(l)})()}});
+</script></body></html>

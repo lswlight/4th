@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>이라도시 오프닝</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=block" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#0B1328;overflow:hidden}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas><script>
+const NAME='이라도시',W=1920,H=1080,DUR=5,c=document.getElementById('c'),g=c.getContext('2d'),FONT='"Black Han Sans"';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
+const io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2,out=x=>1-(1-x)**4,spring=(t,f=2.4,d=7)=>t<=0?0:1-Math.exp(-d*t)*Math.cos(2*Math.PI*f*t);
+const rnd=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),col=(a,b,k)=>{a=hex(a);b=hex(b);return `rgb(${a.map((v,i)=>Math.round(mix(v,b[i],k)))})`};
+/* B 글자 건물: 위에서 본 도시에서 글자가 층층이 솟고, 카메라가 돌아 정면이 된다 */
+const FS=430,GAP=26;let G=[],BL=[];const HT=[250,300,225,340];
+function init(){g.font=FS+'px '+FONT;const w=[...NAME].map(s=>g.measureText(s).width),T=w.reduce((a,b)=>a+b)+GAP*3;let x=-T/2;[...NAME].forEach((s,i)=>{const m=g.measureText(s);G.push({s,x,w:w[i],y:(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2});x+=w[i]+GAP});
+  for(let r=-6;r<=6;r++)for(let q=-9;q<=9;q++){const cx=q*300+(rnd(q*7+r)-.5)*20,cy=r*250;if(Math.abs(cx)<1010&&Math.abs(cy)<290)continue;for(let k=0;k<2;k++){const n=(q+20)*31+(r+20)*7+k;BL.push({x:cx-115+k*122,y:cy-85,w:108,d:170*(.55+.45*rnd(n)),h:40+150*rnd(n+3),n,c:['#FFF4D2','#F59A3C','#FFFFFF','#F2B705'][Math.floor(rnd(n+8)*4)]})}}}
+function render(t){
+  const k=io(P(t,2.0,3.25)),th=mix(-.62+.16*P(t,0,2.6),0,k),ph=mix(.98,.42,k),z=mix(mix(.92,.74,io(P(t,0,2.2))),.93+.02*P(t,3.2,5),k),cs=Math.cos(th),sn=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph);
+  const ox=W/2+mix(mix(260,-60,io(P(t,0,2.3))),0,k),oy=H/2+mix(120,70,k),M=h=>g.setTransform(cs*z,sn*cp*z,-sn*z,cs*cp*z,ox,oy-h*sp*z),pt=(x,y,h)=>[ox+(x*cs-y*sn)*z,oy+(x*sn+y*cs)*cp*z-h*sp*z];
+  g.fillStyle='#FFD21F';g.fillRect(0,0,W,H);M(0);
+  g.fillStyle='#FFDF5C';for(let q=-10;q<=10;q++)g.fillRect(q*300+128,-2200,44,4400);for(let r=-8;r<=8;r++)g.fillRect(-3200,r*250+103,6400,44);
+  g.fillStyle='#FFD21F';g.fillRect(-1000,-272,2000,544);
+  g.strokeStyle='#FFF1B0';g.lineWidth=4;g.setLineDash([26,24]);for(let r=-8;r<=8;r++){if(r==0||r==-1)continue;g.beginPath();g.moveTo(-3200,r*250+125);g.lineTo(3200,r*250+125);g.stroke()}g.setLineDash([]);
+  for(let i=0;i<34;i++){let r=Math.floor(rnd(i)*12)-6;if(r==0||r==-1)r=i%4<2?1:-2;const d=i%2?1:-1,x=((rnd(i+40)*6000+d*t*(420+240*rnd(i+3)))%6000+6000)%6000-3000;g.fillStyle=['#14213D','#E8463A','#FFFFFF'][i%3];g.beginPath();g.roundRect(x,r*250+125+(d>0?3:-19),46,17,6);g.fill()}
+  const hs=G.map((_,i)=>HT[i]*spring(t-.3-i*.38,1.5,5.2)*mix(1,.3,k)),grow=out(P(t,-.4,.9));
+  /* 그림자 */
+  g.fillStyle='#E3A60A';BL.forEach(b=>{const h=b.h*grow*.62;g.beginPath();g.moveTo(b.x,b.y+b.d);g.lineTo(b.x+h,b.y+b.d+h*.55);g.lineTo(b.x+b.w+h,b.y+b.d+h*.55);g.lineTo(b.x+b.w+h,b.y+h*.55);g.lineTo(b.x+b.w,b.y);g.lineTo(b.x,b.y);g.fill()});
+  g.font=FS+'px '+FONT;G.forEach((o,i)=>{for(let h=0;h<hs[i]*.62;h+=5)g.fillText(o.s,o.x+h,o.y+h*.55)});
+  const box=b=>{const h=b.h*grow,A=[pt(b.x,b.y,0),pt(b.x+b.w,b.y,0),pt(b.x+b.w,b.y+b.d,0),pt(b.x,b.y+b.d,0)],u=h*sp*z;if(A.every(p=>p[0]<-60)||A.every(p=>p[0]>W+60)||A.every(p=>p[1]<-60)||A.every(p=>p[1]-u>H+60))return;g.setTransform(1,0,0,1,0,0);
+    const f=(a,c2,cc)=>{g.fillStyle=cc;g.beginPath();g.moveTo(...a);g.lineTo(...c2);g.lineTo(c2[0],c2[1]-u);g.lineTo(a[0],a[1]-u);g.fill()};
+    if(sn<-.01)f(A[3],A[0],col(b.c[0]=='#'?b.c:'#FFFFFF','#8A4A00',.42));if(sn>.01)f(A[1],A[2],col(b.c,'#8A4A00',.42));f(A[3],A[2],col(b.c,'#8A4A00',.22));
+    g.fillStyle=b.c;g.beginPath();A.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]-u));g.fill()};
+  const O=BL.slice().sort((a,b)=>(a.x*sn+a.y*cs)-(b.x*sn+b.y*cs));O.filter(b=>b.y<0).forEach(box);
+  const ord=[0,1,2,3];if(sn<0)ord.reverse();
+  ord.forEach(i=>{const o=G[i],h=hs[i];g.font=FS+'px '+FONT;for(let y=0;y<h;y+=2){M(y);const f=y%24;g.fillStyle=f>=10&&f<18&&y>8&&y<h-14?'#FFE48A':col('#1D3365','#34589E',y/340);g.fillText(o.s,o.x,o.y)}M(h);g.fillStyle=col('#FFE68A','#14213D',P(t,.26+i*.38,.42+i*.38));g.fillText(o.s,o.x,o.y)});
+  O.filter(b=>b.y>=0).forEach(box);
+}
+window.OPENER={W,H,DURATION:DUR,ready:false,seek:t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;render(cl(t,0,DUR))}};
+document.fonts.load('300px '+FONT,NAME).then(()=>{init();OPENER.seek(0);OPENER.ready=true;
+if(!/clean=1/.test(location.search)){const s=performance.now();(function l(){OPENER.seek((performance.now()-s)/1000%(DUR+.6));requestAnimationFrame(l)})()}});
+</script></body></html>
