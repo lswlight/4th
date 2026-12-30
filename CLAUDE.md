@@ -9,15 +9,13 @@
 ## 구조
 
 - `skills/youtube-studio/`: 스킬 원본. `.claude/skills/youtube-studio` 는 이 폴더를 가리키는 심볼릭 링크이므로 원본만 수정한다.
-- `skills/claude-drawing/`: 코드로 그림을 그리는 스킬(화풍 83가지, 크레딧 0). 원본 cloveric/claude-drawing-skill(MIT).
-- `skills/bang-motion/`: HTML·GSAP 모션그래픽과 MP4 출력 스킬. 직업 현실 정산에서는 숫자·구조 설명 그래픽에만 쓰고 `RULES.md` 가 우선한다. 원본 bangtutorial/bang-motion(MIT).
+- `skills/bang-motion/`: HTML·GSAP 모션그래픽과 MP4 출력 스킬. 그린 캐릭터를 부품으로 나눠 움직이기와 설명 영상에 쓴다. 직업 현실 정산에서는 구조 설명 그래픽에만 쓰고 `RULES.md` 가 우선한다. 원본 bangtutorial/bang-motion(MIT).
 - `skills/manim-graphics/`: manim으로 숫자·계산 설명 애니메이션(막대·금액 변화·그래프)을 만드는 스킬. 처음 쓸 때 자동 설치된다. 크레딧 0.
 - `skills/shotcraft/`: 광고·제품 소개 느낌의 카메라 샷 150가지(Remotion)에서 하나를 골라 한글로 고쳐 뽑는 스킬. 원본 Vincentwei1021/video-shotcraft(Apache-2.0), 처음 쓸 때 받는다. 그림 여러 장을 전환으로 잇는 빈 틀(`blank`)과 Remotion 공식 설명서 찾기(`guide`, remotion-dev/skills)도 여기 있다. 자매 프로젝트 video-talkcraft 는 비상업용이라 쓰지 않는다.
-- `skills/blender-3d/`: 블렌더 엔진(bpy)으로 3D 장면을 그림·짧은 영상으로 뽑는 스킬. mcp-for-blender 는 사용자 컴퓨터용이라 클라우드에서는 이것을 쓴다.
 - `skills/hyperframes/`: 휴대폰 대화창·알림·단어 자막·지도 같은 화면 부품을 한글로 고쳐 뽑는 스킬(HeyGen HyperFrames, Apache-2.0). 사용 기록 전송을 끈 `scripts/hf.sh` 로만 실행한다.
 - **외부 도구는 사용 기록 전송(telemetry)을 끄고 쓴다**(사용자 2026-12-30). 끌 수 없으면 쓰지 않고 알린다.
-- superpowers·pixelfx·beat-sync 는 쓸 일이 적어 뺐다(사용자 2026-12-30). 필요하면 커밋 `e66a4bd` 에서 되살린다.
-- **추가 스킬은 필요한 것 하나만 골라 쓴다**(사용자 2026-12-30): 숫자·계산 설명 = manim-graphics, 글자 연출·화려한 모션 = bang-motion, 멈춘 그림 = claude-drawing, 제품·앱 화면 샷과 제목 카드 = shotcraft, 휴대폰 대화·알림·단어 자막·지도 = hyperframes, 3D 장면 = blender-3d. 필요 없는 일에는 켜지 않는다.
+- superpowers·pixelfx·beat-sync 는 쓸 일이 적어 뺐다(사용자 2026-12-30). 필요하면 커밋 `e66a4bd` 에서 되살린다. blender-3d(느림)·claude-drawing(같은 인물 유지에 약함)도 뺐다(사용자 2026-12-30). 커밋 `b795a4c` 에서 되살린다.
+- **추가 스킬은 필요한 것 하나만 골라 쓴다**(사용자 2026-12-30): 숫자·계산 설명 = manim-graphics, 캐릭터 움직이기·설명 영상·글자 연출 = bang-motion, 그림 이어 붙이기·제품 화면 샷·제목 카드 = shotcraft, 휴대폰 대화·알림·단어 자막·지도 = hyperframes. 필요 없는 일에는 켜지 않는다.
 - `dist/youtube-studio.zip`: claude.ai 업로드용 패키지. 직접 수정하지 말고 `./build.sh` 로 다시 만든다.
 - `templates/vlog-video/`: 브이로그 영상 제작 틀(모션그래픽·본편 이어 붙이기·세로 예고). 새 영상을 같은 스타일로 만들 때 `media/<편>/` 로 복사해 쓴다. 사용법은 그 폴더의 README.md.
 - `templates/slide-video/`: 조사형 슬라이드 영상 제작 틀(PDF 슬라이드 → 직접 녹음 → 모션그래픽·자막 영상). 칭다오 마운자로 1·2편 방식. 사용법은 그 폴더의 README.md.
