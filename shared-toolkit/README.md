@@ -41,7 +41,9 @@
 
 ```bash
 # 1) 두 저장소 받기 (공개 저장소라 로그인 없이 받아짐)
-bash shared-toolkit/install/get_repos.sh ~/irados
+git clone -b dongdong-toolkit https://github.com/lswlight/4th ~/irados/4th
+git clone https://github.com/lswlight/1st ~/irados/1st
+#    (다음부터 새로 받을 때는: bash ~/irados/4th/shared-toolkit/install/get_repos.sh ~/irados)
 
 # 2) 기본 도구 설치 (무료: ffmpeg 확인, Pillow, numpy, faster-whisper, 한글 글꼴)
 bash ~/irados/4th/shared-toolkit/install/install_core.sh
