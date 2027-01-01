@@ -20,17 +20,17 @@ python3 $P/stt_check.py 문장
 bash ~/irados/4th/shared-toolkit/tools/voice_tools.sh speed 문장/001.wav 문장_빠르게/001.wav
 
 # 4) 얼굴 점 (MediaPipe)
-python3 $P/face_points.py face_landmarker.task 민이_재킷_v1.png
+python3 $P/face_points.py face_landmarker.task 민이_사진.png
 
 # 5) 입 모양 만들기 (LatentSync 1.5, 느림)
 python3 $P/lipsync_photo.py --ls-src LatentSync --unet latentsync_unet.pt --vae vae --whisper whisper-tiny \
-    민이_재킷_v1.png 민이_재킷_v1.npy 문장_빠르게/001.wav 입/001
+    민이_사진.png 민이_사진.npy 문장_빠르게/001.wav 입/001
 
 # 6) 사진에 되붙여 말하는 영상 (numpy, Pillow, ffmpeg)
-python3 $P/lipsync_paste.py 민이_재킷_v1.png 입/001 LatentSync 문장_빠르게/001.wav 민이_001.mp4
+python3 $P/lipsync_paste.py 민이_사진.png 입/001 LatentSync 문장_빠르게/001.wav 민이_001.mp4
 
 # 7) 배경에서 오려내기 (BiRefNet ONNX)
-python3 $P/cutout.py birefnet.onnx 민이_재킷_v1.png
+python3 $P/cutout.py birefnet.onnx 민이_사진.png
 ```
 
 ## 파일마다
