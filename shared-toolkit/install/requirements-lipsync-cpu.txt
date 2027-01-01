@@ -1,0 +1,18 @@
+# 입 모양 맞추기(LatentSync 1.5)를 그래픽카드 없이 돌릴 때 쓰는 판 (무료).
+# 버전은 LatentSync 공식 requirements.txt(github.com/bytedance/LatentSync)의 고정값을 따름.
+# 2027-01-01 Claude가 파이썬 3.11, CPU 4개, 메모리 15GB 컴퓨터에서 이 목록으로 설치해 코드가 끝까지 도는 것을 확인함.
+# torch 는 따로: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu  (그래픽카드 없는 작은 판)
+diffusers==0.32.2
+transformers==4.48.0
+accelerate==0.26.1
+einops==0.7.0
+omegaconf==2.3.0
+opencv-python==4.9.0.80
+numpy==1.26.4
+huggingface-hub==0.30.2
+onnxruntime==1.21.0
+# 공식 목록은 mediapipe==0.10.11 이지만 파이썬 3.11 에서는 받을 수 없어 0.10.21 로 확인함 (얼굴 점 찾기에만 씀)
+mediapipe==0.10.21
+soundfile
+scipy
+Pillow
