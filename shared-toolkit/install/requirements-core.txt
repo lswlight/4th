@@ -1,0 +1,5 @@
+# 기본 도구 (무료). 설치: python3 -m pip install -r requirements-core.txt
+# ffmpeg 는 따로 설치 (리눅스: sudo apt-get install ffmpeg, 맥: brew install ffmpeg)
+Pillow
+numpy
+faster-whisper

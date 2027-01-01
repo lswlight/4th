@@ -1,0 +1,14 @@
+# 무거운 도구 (무료, 필요할 때만). 입 모양(LatentSync, MuseTalk), 얼굴 점, 오려내기에 씀.
+# 따로 가상환경을 만들어 설치하기를 권함: python3 -m venv ~/.irados-ai && ~/.irados-ai/bin/pip install -r requirements-ai.txt
+# LatentSync 자체가 필요로 하는 패키지는 그 저장소(github.com/bytedance/LatentSync)의 requirements.txt 를 따른다.
+torch
+diffusers==0.35.2
+transformers
+omegaconf
+mediapipe
+onnxruntime
+opencv-python
+soundfile
+scipy
+numpy
+Pillow

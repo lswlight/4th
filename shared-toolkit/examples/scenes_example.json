@@ -1,0 +1,10 @@
+{
+  "size": [1920, 1080],
+  "fps": 30,
+  "font": "~/.cache/slide-video/fonts/NotoSansKR-900.ttf",
+  "scenes": [
+    {"image": "sample/001.png", "audio": "sample/001.wav", "move": "zoom", "after": 0.7},
+    {"image": "sample/002.png", "dur": 4.0, "move": "pan", "text": "월 312만 원", "text_pos": "left"},
+    {"image": "sample/001.png", "dur": 3.0, "move": "still", "text": "남는 돈은?", "text_pos": "top"}
+  ]
+}
